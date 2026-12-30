@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3B101F">
+  <meta name="description" content="A little book of memories for Edgar and Becky.">
+  <title>Our Scrapbook | Our Little Forever</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Great+Vibes&amp;family=Poppins:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/scrapbook.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../js/scrapbook.js" defer></script>
+</head>
+<body>
+  <header class="scrapbook-header">
+    <a class="scrapbook-brand" href="../index.html?return=homepage#scrapbook" aria-label="Our Little Forever home"><span class="scrapbook-brand__mark" aria-hidden="true">&#9829;</span><span>Our Little <em>Forever</em></span></a>
+    <div class="scrapbook-header__copy"><h1>Our Scrapbook</h1><p>For my beautiful Becky <span aria-hidden="true">&#10084;&#65039;</span></p></div>
+    <a class="back-home" href="../index.html?return=homepage#scrapbook" data-return-previous data-return-target="scrapbook"><span aria-hidden="true">&#8592;</span> Back to Our Little Forever</a>
+  </header>
+
+  <main class="scrapbook-main">
+    <p class="page-kicker">For the moments we want to keep</p>
+    <div class="book-stage" id="book-stage">
+      <div class="book-shadow" aria-hidden="true"></div>
+      <div class="book-frame" id="book-frame" aria-label="Our Little Forever scrapbook">
+        <div class="book-back-cover" aria-hidden="true"></div><div class="page-stack" aria-hidden="true"></div>
+        <div class="open-book" id="open-book" aria-live="polite">
+          <div class="book-spine" aria-hidden="true"><span>Our Little Forever</span></div>
+          <section class="spread-page spread-page--photo" aria-label="Memory photographs">
+            <div class="spread-page__inner spread-page__inner--photo" id="memory-photos"></div>
+          </section>
+          <section class="spread-page spread-page--words" aria-label="Memory details">
+            <div class="spread-page__inner spread-page__inner--words" id="memory-details"></div>
+          </section>
+          <div class="page-turn" id="page-turn" aria-hidden="true"><div class="page-turn__front"></div><div class="page-turn__back"></div></div>
+          <button class="page-edge page-edge--previous" id="page-edge-previous" type="button" aria-label="Turn back one scrapbook page"></button><button class="page-edge page-edge--next" id="page-edge-next" type="button" aria-label="Turn to the next scrapbook page"></button>
+          <section class="closing-page" id="closing-page" aria-labelledby="closing-title" hidden>
+            <span class="closing-ornament" aria-hidden="true">&#10022;</span>
+            <h2 id="closing-title">And this is only<br><em>the beginning...</em></h2>
+            <p>To many more memories, adventures, laughs, and beautiful years together. <span aria-hidden="true">&#10084;&#65039;</span></p>
+            <p class="closing-handwritten">I hope we make a thousand more memories.</p>
+            <p class="closing-story">Our story is still being written, one little moment at a time.</p>
+            <button class="book-button book-button--beginning" id="return-to-beginning" type="button">Return to the beginning <span aria-hidden="true">&#8592;</span></button>
+            <button class="book-button book-button--closing" id="close-book" type="button">Close Our Scrapbook <span aria-hidden="true">&#10084;</span></button>
+          </section>
+        </div>
+
+        <section class="book-cover" id="book-cover" aria-labelledby="cover-title">
+          <div class="cover-edge" aria-hidden="true"></div>
+          <div class="cover-inside" aria-hidden="true"><span>&#10022;</span><h2 class="memory-heading" tabindex="-1">These pages hold space for all the little things that are ours.</h2><small>Edgar &amp; Becky</small></div>
+          <div class="cover-inset">
+            <span class="cover-ornament" aria-hidden="true">&#10022;</span>
+            <p class="cover-kicker">A keepsake for us</p>
+            <h2 id="cover-title">Our Little<br><em>Forever</em></h2>
+            <span class="cover-rule" aria-hidden="true"></span>
+            <p class="cover-subtitle">A collection of moments,<br>memories and pieces of us.</p>
+            <p class="cover-dedication">For my beautiful Becky <span aria-hidden="true">&#10084;&#65039;</span></p>
+            <p class="cover-instruction">Tap to open our little world</p>
+            <button class="book-button" id="open-book-button" type="button">Open Our Memories <span aria-hidden="true">&#10084;&#65039;</span></button>
+            <span class="cover-names">Edgar &amp; Becky</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <nav class="book-controls" id="book-controls" aria-label="Scrapbook pages" hidden>
+      <button class="page-control" id="previous-page" type="button" aria-label="Go to previous month"><span aria-hidden="true">&#8592;</span><span>Previous</span></button>
+      <div class="book-progress" aria-live="polite">
+        <output id="page-indicator">January 2026 · 01 / 19</output>
+        <div class="progress-track" role="progressbar" id="progress-bar" aria-label="Scrapbook progress" aria-valuemin="1" aria-valuemax="19" aria-valuenow="1"><span id="progress-fill"></span></div>
+      </div>
+      <button class="page-control" id="next-page" type="button" aria-label="Go to next month"><span>Next</span><span aria-hidden="true">&#8594;</span></button>
+    </nav>
+    <p class="book-swipe-hint" id="book-swipe-hint" hidden>Swipe left for the next page · swipe right to go back</p>
+    <details class="chapter-index" id="chapter-index" hidden><summary>Chapter index <span aria-hidden="true">&#10022;</span></summary><nav id="chapter-index-list" aria-label="Scrapbook chapter index"></nav></details>
+    <div class="book-extra-controls" id="book-extra-controls" hidden><button class="memory-surprise" id="memory-surprise" type="button">Surprise Me With a Memory <span aria-hidden="true">&#10084;&#65039;</span></button><p id="memory-surprise-status" role="status" aria-live="polite"></p></div>
+    <p class="scrapbook-footnote" id="scrapbook-footnote">Swipe to turn the page. Twelve months, so many pages still waiting for us.</p>
+  </main>
+  <div class="photo-lightbox" id="photo-lightbox" hidden>
+    <section class="photo-lightbox__dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" tabindex="-1">
+      <button class="photo-lightbox__close" id="lightbox-close" type="button" aria-label="Close photograph">&#215;</button>
+      <button class="photo-lightbox__nav photo-lightbox__nav--previous" id="lightbox-previous" type="button" aria-label="Previous photograph">&#8592;</button>
+      <figure class="photo-lightbox__figure"><img id="lightbox-image" alt=""><p class="photo-lightbox__missing" id="lightbox-missing" hidden>This photograph is unavailable right now.</p><figcaption id="lightbox-caption"></figcaption></figure>
+      <p class="photo-lightbox__date" id="lightbox-date"></p><p class="photo-lightbox__note" id="lightbox-note"></p>
+      <button class="photo-lightbox__nav photo-lightbox__nav--next" id="lightbox-next" type="button" aria-label="Next photograph">&#8594;</button>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,136 @@
+/* Contextual invitations on the homepage */
+.experience-invitation {
+  width: min(100%, 840px);
+  margin: 56px auto 0;
+  padding: clamp(24px, 4vw, 38px);
+  border: 1px solid rgba(101, 30, 53, .14);
+  background: rgba(255, 255, 255, .58);
+  box-shadow: 0 14px 38px rgba(59, 16, 31, .065);
+  text-align: center;
+}
+.experience-invitation__message {
+  max-width: 670px;
+  margin: 0 auto;
+  color: #704655;
+  font-family: var(--heading-font);
+  font-size: clamp(1.45rem, 2.8vw, 2rem);
+  font-style: italic;
+  line-height: 1.35;
+}
+.experience-invitation__link {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin-top: 20px;
+  padding: 0 19px;
+  border: 1px solid rgba(101, 30, 53, .48);
+  color: var(--wine);
+  font-size: .58rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.experience-invitation__link:hover {
+  transform: translateY(-2px);
+  border-color: var(--wine);
+  background: var(--wine);
+  color: var(--cream);
+}
+.experience-invitation__link:focus-visible,
+.experience-back:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+.story-section .experience-invitation {
+  grid-column: 1 / -1;
+  margin-top: 0;
+  border-color: rgba(214, 180, 119, .3);
+  background: rgba(255, 247, 240, .045);
+  box-shadow: none;
+}
+.story-section .experience-invitation__message { color: var(--soft-pink); }
+.story-section .experience-invitation__link {
+  border-color: rgba(214, 180, 119, .7);
+  color: var(--cream);
+}
+.story-section .experience-invitation__link:hover {
+  background: rgba(214, 180, 119, .16);
+}
+
+/* Shared header for the four focused experience pages */
+.experience-page { min-width: 320px; }
+.experience-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 1.15fr) minmax(0, 1fr);
+  gap: 20px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.experience-header__copy { min-width: 0; text-align: center; }
+.experience-header__copy h1 {
+  margin: 0;
+  color: var(--burgundy);
+  font-family: var(--heading-font);
+  font-size: clamp(1.15rem, 2.4vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.05;
+}
+.experience-header__copy p {
+  margin: 4px 0 0;
+  color: #8b5867;
+  font-family: var(--script-font);
+  font-size: 1.2rem;
+  line-height: 1.05;
+}
+.experience-header__copy p span { font-family: var(--body-font); font-size: .72em; }
+.experience-back {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-self: end;
+  gap: 9px;
+  padding: 0 14px;
+  border: 1px solid rgba(101, 30, 53, .36);
+  color: var(--wine);
+  font-size: .55rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.experience-back:hover { border-color: var(--wine); background: var(--wine); color: var(--cream); }
+.feature-main { min-height: calc(100vh - 78px); padding-bottom: 70px; }
+
+@media (max-width: 760px) {
+  .experience-header {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px 10px;
+    padding: 10px 17px 12px;
+  }
+  .experience-header .brand { grid-column: 1; grid-row: 1; gap: 7px; font-size: 1.08rem; }
+  .experience-header .brand__mark { width: 29px; height: 29px; font-size: .76rem; }
+  .experience-header__copy { grid-column: 1 / -1; grid-row: 2; padding: 2px 0 3px; }
+  .experience-header__copy h1 { font-size: 1.3rem; }
+  .experience-header__copy p { font-size: 1.05rem; }
+  .experience-back { grid-column: 2; grid-row: 1; min-height: 36px; gap: 5px; padding: 0 9px; font-size: .46rem; }
+  .feature-main { min-height: calc(100vh - 98px); padding-bottom: 34px; }
+  .experience-invitation { margin-top: 38px; }
+}
+
+@media (max-width: 380px) {
+  .experience-header .brand { font-size: .98rem; }
+  .experience-back { padding: 0 7px; font-size: .42rem; }
+  .experience-invitation__link { width: 100%; padding-inline: 11px; font-size: .52rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-invitation__link,
+  .experience-back { transition: none; }
+  .experience-invitation__link:hover { transform: none; }
+}

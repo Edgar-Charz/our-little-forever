@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3B101F">
+  <meta name="description" content="Reasons I Love You, a little piece of Our Little Forever for Becky.">
+  <title>Reasons I Love You | Our Little Forever</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Great+Vibes&amp;family=Poppins:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/feature-pages.css">
+  <link rel="stylesheet" href="../css/reasons.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../js/reasons.js" defer></script>
+</head>
+<body class="experience-page experience-page--reasons">
+  <header class="site-header experience-header">
+    <a class="brand" href="../index.html" aria-label="Our Little Forever home"><span class="brand__mark" aria-hidden="true">&#9829;</span><span>Our Little <em>Forever</em></span></a>
+    <div class="experience-header__copy"><h1>Reasons I Love You</h1><p>For my beautiful Becky <span aria-hidden="true">&#10084;&#65039;</span></p></div>
+    <a class="experience-back" href="../index.html?return=homepage#story" data-return-previous data-return-target="story"><span aria-hidden="true">&#8592;</span> Back to Our Little Forever</a>
+  </header>
+  <main class="homepage feature-main reasons-page">
+    <section class="reasons-section content-section" id="reasons" aria-labelledby="reasons-title">
+      <section class="reason-progress-panel scroll-reveal" aria-labelledby="reason-progress-title">
+        <div class="reason-progress-panel__heading">
+          <p class="section-kicker">A little more of my heart, each time</p>
+          <h2 id="reason-progress-title">Your Little Discoveries</h2>
+          <p class="reason-progress-count" id="reason-progress-count" aria-live="polite">0 of 40 discovered <span aria-hidden="true">&#9829;</span></p>
+        </div>
+        <div class="reason-progress-track" id="reason-progressbar" role="progressbar" aria-label="Love reasons discovered" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0"><span class="reason-progress-fill" id="reason-progress-fill"></span></div>
+        <p class="reason-progress-message" id="reason-progress-message" aria-live="polite">Every little discovery brings you closer to the whole collection.</p>
+      </section>
+
+      <section class="reason-globe scroll-reveal" aria-labelledby="reasons-title">
+        <div class="reason-globe__ambience" aria-hidden="true">
+          <span class="reason-globe__nebula reason-globe__nebula--rose"></span>
+          <span class="reason-globe__nebula reason-globe__nebula--violet"></span>
+          <span class="reason-globe__star reason-globe__star--one">&#10022;</span>
+          <span class="reason-globe__star reason-globe__star--two">&#10022;</span>
+          <span class="reason-globe__star reason-globe__star--three">&#10022;</span>
+          <span class="reason-globe__star reason-globe__star--four">&#10022;</span>
+          <span class="reason-globe__star reason-globe__star--five">&#10022;</span>
+        </div>
+        <header class="reasons-intro">
+          <p class="section-kicker">A little collection of my heart</p>
+          <div class="reasons-intro__title">
+            <h2 id="reasons-title">Our Little Universe</h2>
+          </div>
+          <p class="reasons-intro__description">In a universe full of stars, my favourite world is you.</p>
+        </header>
+        <p class="reason-globe__instruction" id="reason-globe-instruction">Every little planet holds a reason why I love you. Tap one and discover.</p>
+        <div class="reason-solar-system" id="reason-solar-system" role="group" aria-label="Rebecca at the heart of Edgar's little universe" aria-describedby="reason-globe-instruction">
+          <span class="reason-solar-system__star reason-solar-system__star--one" aria-hidden="true">&#10022;</span>
+          <span class="reason-solar-system__star reason-solar-system__star--two" aria-hidden="true">&#10022;</span>
+          <span class="reason-solar-system__star reason-solar-system__star--three" aria-hidden="true">&#10022;</span>
+          <span class="reason-solar-system__star reason-solar-system__star--four" aria-hidden="true">&#10022;</span>
+          <span class="reason-solar-system__star reason-solar-system__star--five" aria-hidden="true">&#10022;</span>
+          <span class="reason-solar-system__star reason-solar-system__star--six" aria-hidden="true">&#10022;</span>
+          <span class="reason-solar-system__shooting-star" aria-hidden="true"></span>
+          <span class="reason-solar-system__dust reason-solar-system__dust--one" aria-hidden="true"></span>
+          <span class="reason-solar-system__dust reason-solar-system__dust--two" aria-hidden="true"></span>
+          <span class="reason-solar-system__dust reason-solar-system__dust--three" aria-hidden="true"></span>
+          <span class="reason-solar-system__heart reason-solar-system__heart--one" aria-hidden="true">&#9825;</span>
+          <span class="reason-solar-system__heart reason-solar-system__heart--two" aria-hidden="true">&#9825;</span>
+
+          <div class="reason-orbit reason-orbit--one" role="group" aria-label="Inner orbit">
+            <span class="reason-orbit__path" aria-hidden="true"></span>
+            <div class="reason-orbit__rotator">
+              <button class="reason-planet reason-planet--rose" type="button" aria-label="Discover a reason from the rose planet" aria-haspopup="dialog" aria-controls="reason-modal" aria-describedby="reason-globe-instruction">
+                <span class="reason-planet__surface" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+          <div class="reason-orbit reason-orbit--two" role="group" aria-label="Second orbit">
+            <span class="reason-orbit__path" aria-hidden="true"></span>
+            <div class="reason-orbit__rotator">
+              <button class="reason-planet reason-planet--lavender" type="button" aria-label="Discover a reason from the lavender planet" aria-haspopup="dialog" aria-controls="reason-modal" aria-describedby="reason-globe-instruction">
+                <span class="reason-planet__surface" aria-hidden="true"></span>
+                <span class="reason-planet__moon-orbit" aria-hidden="true"><span></span></span>
+              </button>
+              <button class="reason-planet reason-planet--gold reason-planet--opposite" type="button" aria-label="Discover a reason from the golden planet" aria-haspopup="dialog" aria-controls="reason-modal" aria-describedby="reason-globe-instruction">
+                <span class="reason-planet__surface" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+          <div class="reason-orbit reason-orbit--three" role="group" aria-label="Third orbit">
+            <span class="reason-orbit__path" aria-hidden="true"></span>
+            <div class="reason-orbit__rotator">
+              <button class="reason-planet reason-planet--peach" type="button" aria-label="Discover a reason from the peach planet" aria-haspopup="dialog" aria-controls="reason-modal" aria-describedby="reason-globe-instruction">
+                <span class="reason-planet__surface" aria-hidden="true"></span>
+              </button>
+              <button class="reason-planet reason-planet--wine reason-planet--opposite" type="button" aria-label="Discover a reason from the burgundy planet" aria-haspopup="dialog" aria-controls="reason-modal" aria-describedby="reason-globe-instruction">
+                <span class="reason-planet__surface" aria-hidden="true"><span class="reason-planet__ring"></span></span>
+              </button>
+            </div>
+          </div>
+          <div class="reason-orbit reason-orbit--four" role="group" aria-label="Outer orbit">
+            <span class="reason-orbit__path" aria-hidden="true"></span>
+            <div class="reason-orbit__rotator">
+              <button class="reason-planet reason-planet--blue" type="button" aria-label="Discover a reason from the blue planet" aria-haspopup="dialog" aria-controls="reason-modal" aria-describedby="reason-globe-instruction">
+                <span class="reason-planet__surface" aria-hidden="true"><span class="reason-planet__moon-orbit"><span></span></span></span>
+              </button>
+              <button class="reason-planet reason-planet--rose-gold reason-planet--opposite" type="button" aria-label="Discover a reason from the rose-gold ringed planet" aria-haspopup="dialog" aria-controls="reason-modal" aria-describedby="reason-globe-instruction">
+                <span class="reason-planet__surface" aria-hidden="true"><span class="reason-planet__ring"></span></span>
+              </button>
+            </div>
+          </div>
+          <div class="reason-sun">
+            <span class="reason-sun__aura" aria-hidden="true"></span>
+            <span class="reason-sun__corona" aria-hidden="true"></span>
+            <img class="reason-sun__portrait" src="../assets/images/hero/becky-portrait.jpg" alt="Rebecca, at the heart of Edgar's little universe">
+            <span class="reason-sun__sparkle reason-sun__sparkle--one" aria-hidden="true">&#10022;</span>
+            <span class="reason-sun__sparkle reason-sun__sparkle--two" aria-hidden="true">&#10022;</span>
+            <span class="reason-sun__sparkle reason-sun__sparkle--three" aria-hidden="true">&#10022;</span>
+            <span class="reason-sun__sparkle reason-sun__sparkle--four" aria-hidden="true">&#10022;</span>
+          </div>
+        </div>
+        <button class="reason-discover-button reason-discover-button--alternate" id="reason-surprise-button" type="button" aria-label="Let the stars choose a reason why Edgar loves you" aria-describedby="reason-globe-instruction">Or, let the stars choose for you</button>
+        <p class="reason-surprise-status" id="reason-surprise-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="reason-favourites scroll-reveal" aria-labelledby="reason-favourites-title">
+        <div class="reason-favourites__heading"><p class="section-kicker">Saved close to your heart</p><h3 id="reason-favourites-title">Your Favourite Reasons <span aria-hidden="true">&#9829;</span></h3></div>
+        <div class="reason-favourites__grid" id="reason-favourites-list" aria-live="polite"><p class="reason-favourites__empty">Every little reason has its own place. Save the ones that speak to your heart. <span aria-hidden="true">&#9829;</span></p></div>
+      </section>
+
+      <section class="reason-completion" id="reason-completion" aria-labelledby="reason-completion-title" aria-live="polite" hidden>
+        <span class="reason-completion__ornament" aria-hidden="true">&#10022; &#9829; &#10022;</span>
+        <h3 id="reason-completion-title">You found all forty, mama! <span aria-hidden="true">&#9829;</span></h3>
+        <button class="reason-completion__button" id="reason-completion-button" type="button" aria-expanded="false">There's Something I Want You to Know...</button>
+        <p class="reason-completion__message" id="reason-completion-message" tabindex="-1" hidden>Becky, these forty reasons are only a tiny part of everything I love about you. I could write a thousand more and still find myself running out of words. I hope you never feel like you have to be someone else to deserve my love. I love you for who you are, and I look forward to discovering even more reasons as we grow together.</p>
+      </section>
+
+      <footer class="reasons-closing scroll-reveal">
+        <span class="reasons-closing__heart" aria-hidden="true">&#9829;</span>
+        <p>Still discovering new reasons.</p>
+        <p>Still choosing you.</p>
+        <p>One thing is certain, babe. My list will never be finished. <span aria-hidden="true">&#9829;</span></p>
+        <p class="reasons-closing__signature">Forever yours, Edgar.</p>
+      </footer>
+    </section>
+  </main>
+
+  <div class="reason-modal" id="reason-modal" hidden>
+    <div class="reason-modal__dream" aria-hidden="true">
+      <span class="reason-modal__particle reason-modal__particle--heart">&#9829;</span>
+      <span class="reason-modal__particle reason-modal__particle--star">&#10022;</span>
+      <span class="reason-modal__particle reason-modal__particle--heart">&#9829;</span>
+      <span class="reason-modal__particle reason-modal__particle--star">&#10022;</span>
+      <span class="reason-modal__particle reason-modal__particle--heart">&#9829;</span>
+      <span class="reason-modal__particle reason-modal__particle--star">&#10022;</span>
+    </div>
+    <div class="reason-modal__dialog" role="dialog" aria-modal="true" aria-label="A little love letter from Edgar" tabindex="-1">
+      <button class="reason-modal__close" id="reason-modal-close" type="button" aria-label="Close reason"><span aria-hidden="true">&#215;</span></button>
+      <div class="reason-envelope" aria-hidden="true">
+        <div class="reason-envelope__back"></div>
+        <div class="reason-envelope__paper">Dear my love...</div>
+        <div class="reason-envelope__pocket"></div>
+        <div class="reason-envelope__flap"></div>
+        <span class="reason-envelope__seal"><span class="reason-envelope__seal-heart">&#9829;</span><span class="reason-envelope__seal-heart">&#9829;</span><span class="reason-envelope__seal-heart">&#9829;</span></span>
+      </div>
+      <article class="reason-letter" id="reason-letter" aria-hidden="true">
+        <span class="reason-letter__ornament" aria-hidden="true">&#10022;</span>
+        <h2 class="reason-letter__salutation" id="reason-letter-title" tabindex="-1">Dear my love...</h2>
+        <p class="reason-letter__lead">One of the reasons I love you is...</p>
+        <p class="reason-modal__number" id="reason-modal-number"></p>
+        <p class="reason-modal__message" id="reason-modal-message" aria-live="off"></p>
+        <p class="reason-letter__announcement" id="reason-letter-announcement" role="status" aria-live="polite"></p>
+        <footer class="reason-letter__footer">
+          <p>&#9825; You are my favourite reason to smile.</p>
+          <div class="reason-letter__actions">
+            <button class="reason-letter__another" id="reason-another-button" type="button" disabled>Another reason &#9825;</button>
+            <button class="reason-modal__favourite" id="reason-modal-favourite" type="button" aria-label="Keep this reason" aria-pressed="false" disabled><span class="reason-modal__favourite-icon" aria-hidden="true">&#9825;</span><span class="reason-modal__favourite-label">Keep this one</span></button>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </div>
+</body>
+</html>

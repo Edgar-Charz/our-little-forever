@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3B101F">
+  <meta name="description" content="A Voice From My Heart, a little piece of Our Little Forever for Becky.">
+  <title>A Voice From My Heart | Our Little Forever</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Great+Vibes&amp;family=Poppins:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/feature-pages.css">
+  <link rel="stylesheet" href="../css/voice-message.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../js/voice-message.js" defer></script>
+</head>
+<body class="experience-page experience-page--voice-message">
+  <header class="site-header experience-header">
+    <a class="brand" href="../index.html" aria-label="Our Little Forever home"><span class="brand__mark" aria-hidden="true">&#9829;</span><span>Our Little <em>Forever</em></span></a>
+    <div class="experience-header__copy"><h1>A Voice From My Heart</h1><p>For my beautiful Becky <span aria-hidden="true">&#10084;&#65039;</span></p></div>
+    <a class="experience-back" href="../index.html?return=homepage#songs" data-return-previous data-return-target="songs"><span aria-hidden="true">&#8592;</span> Back to Our Little Forever</a>
+  </header>
+  <main class="homepage feature-main" aria-label="A Voice From My Heart">
+<section class="voice-message-section content-section" id="voice-message" aria-labelledby="voice-message-title">
+      <span class="voice-message__glow voice-message__glow--one" aria-hidden="true"></span>
+      <span class="voice-message__glow voice-message__glow--two" aria-hidden="true"></span>
+      <div class="voice-message-heading scroll-reveal">
+        <p class="section-kicker">A little piece of me</p>
+        <h2 id="voice-message-title">A Voice From <em>My Heart</em></h2>
+        <p class="voice-message__intro">Sometimes written words aren't enough. Sometimes I just want you to hear me, to hear the little things I want to tell you, in my own voice.</p>
+        <p class="voice-message__promise">Every recording here is a little piece of my heart, saved just for you.</p>
+      </div>
+      <article class="voice-player-card scroll-reveal" aria-label="A personal voice message from Edgar">
+        <span class="voice-player-card__spark voice-player-card__spark--one" aria-hidden="true">&#10022;</span>
+        <span class="voice-player-card__spark voice-player-card__spark--two" aria-hidden="true">&#9825;</span>
+        <div class="voice-message-note">
+          <span class="voice-message-note__rule" aria-hidden="true"></span>
+          <p>Whenever You Need a Little Piece of Me</p>
+          <span class="voice-message-note__support">For the days when you miss me, when you need reassurance, or when you simply want to hear my voice. Press play, beautiful. I'm right here. <span aria-hidden="true">&#10084;&#65039;</span></span>
+        </div>
+        <div class="voice-player" id="voice-player">
+          <div class="voice-player__disc" aria-hidden="true"><span class="voice-player__disc-inner"><span>&#9829;</span></span></div>
+          <div class="voice-player__main">
+            <div class="voice-player__track">
+              <div class="voice-player__identity"><p class="voice-player__eyebrow">A message, made just for you</p><h3>Whenever You Need a Little Piece of Me</h3><p class="voice-player__artist">Recorded with love by Edgar <span aria-hidden="true">&#9829;</span></p></div>
+              <div class="voice-wave" id="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="voice-player__controls">
+              <button class="voice-play" id="voice-play" type="button" aria-label="Play voice message" aria-controls="voice-audio" disabled><span class="voice-play__icon" aria-hidden="true">&#9654;</span></button>
+              <div class="voice-player__timeline">
+                <input class="voice-seek" id="voice-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Voice message playback position" aria-valuetext="0:00 of 0:00" disabled>
+                <div class="voice-player__times" aria-hidden="true"><span id="voice-current-time">0:00</span><span id="voice-duration">0:00</span></div>
+              </div>
+              <label class="voice-volume" for="voice-volume"><span aria-hidden="true">&#9835;</span><span class="sr-only">Volume</span><input id="voice-volume" type="range" min="0" max="1" value="0.8" step="0.05" aria-label="Recording volume" disabled></label>
+            </div>
+            <p class="voice-player__status" id="voice-status" role="status" aria-live="polite"><strong>My voice message is waiting here for you. <span aria-hidden="true">&#10084;&#65039;</span></strong><span>A little recording is still on its way.</span></p>
+          </div>
+          <audio id="voice-audio" data-source="../assets/audio/voice-message.mp3" preload="metadata"></audio>
+        </div>
+      </article>
+      <aside class="voice-keepsake scroll-reveal" aria-label="A little note and photograph for Becky">
+        <figure class="voice-keepsake__photo">
+          <img src="../assets/images/hero/becky-portrait.jpg" alt="Becky smiling outdoors" width="1350" height="1800" loading="lazy" decoding="async">
+          <figcaption>My beautiful Becky</figcaption>
+        </figure>
+        <div class="voice-keepsake__note">
+          <p class="voice-keepsake__eyebrow">A little reminder</p>
+          <h3>Just for you</h3>
+          <p>Take your time here, beautiful. I hope this little corner reminds you how loved and appreciated you are, today and always.</p>
+          <div class="voice-keepsake__signoff"><span>With all my love,</span><strong>Edgar</strong></div>
+        </div>
+      </aside>
+    </section>
+    <!-- Voice collection paused for now. Keep the featured voice message as the focus.
+    <section class="voice-collection content-section" id="voice-collection" aria-labelledby="voice-collection-title">
+      <header class="voice-subheading scroll-reveal"><p class="section-kicker">Little pieces of my heart</p><h2 id="voice-collection-title">My Little <em>Voice Collection</em></h2><p>A few little things I want you to hear, whenever you need them.</p></header>
+      <div class="voice-listen-summary"><p id="voice-listen-count" aria-live="polite">Little Messages Heard: 0 of 5</p><div id="voice-listen-progress" role="progressbar" aria-label="Voice messages heard" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="voice-listen-fill"></span></div></div>
+      <div class="voice-collection-grid" id="voice-recording-list" aria-label="Voice recordings"></div>
+    </section>
+    -->
+    <section class="voice-invitation content-section scroll-reveal" aria-labelledby="voice-invitation-title"><span class="voice-invitation__ornament" aria-hidden="true">&#10022; &nbsp; &#9829; &nbsp; &#10022;</span><h2 id="voice-invitation-title">Play This Whenever You Need to Hear My Voice</h2><p>Whenever the day feels a little longer, whenever you wish I were beside you, or whenever you simply want to hear me say I love you.</p><button class="voice-invitation__button" id="play-featured-recording" type="button">Open my featured message <span aria-hidden="true">&#9829;</span></button></section>
+    <!-- This surprise is paused with the multi-recording collection.
+    <section class="voice-surprise content-section scroll-reveal" id="voice-final-surprise" aria-labelledby="voice-surprise-title"><p class="section-kicker">A little gift saved for later</p><h2 id="voice-surprise-title">One Last Thing, My Love...</h2><p>There's one more little message waiting for you.</p><button class="voice-surprise__envelope" id="voice-surprise-envelope" type="button" aria-expanded="false" aria-controls="voice-surprise-player" disabled><span class="voice-surprise__icon" aria-hidden="true">&#9993;</span><span id="voice-surprise-label">A sealed little surprise</span><span class="voice-surprise__hint" id="voice-surprise-hint">Listen to all five collection messages to open</span></button><div class="voice-surprise__player" id="voice-surprise-player" hidden><h3>One Last Thing, My Love</h3><p id="voice-final-status">Your recording is still on its way. Add <code>one-last-thing.mp3</code> to the audio folder whenever it's ready.</p><button class="voice-invitation__button" id="voice-final-listen" type="button">Listen to my last message <span aria-hidden="true">&#9829;</span></button></div></section>
+    -->
+    <!-- Recording modal kept alongside the paused collection for easy restoration.
+    <div class="voice-listening-modal" id="voice-listening-modal" hidden><div class="voice-listening-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="voice-modal-title" aria-describedby="voice-modal-description" tabindex="-1"><button class="voice-listening-modal__close" id="voice-modal-close" type="button" aria-label="Close recording">&#215;</button><span class="voice-listening-modal__art" id="voice-modal-art" aria-hidden="true">&#9829;</span><p class="section-kicker">A little message, just for you</p><h2 id="voice-modal-title"></h2><p id="voice-modal-description"></p><div class="voice-modal-controls"><button class="voice-play" id="voice-modal-play" type="button" aria-label="Play selected recording" disabled><span class="voice-play__icon" aria-hidden="true">&#9654;</span></button><div class="voice-player__timeline"><input class="voice-seek" id="voice-modal-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Selected recording playback position" disabled><div class="voice-player__times"><span id="voice-modal-current">0:00</span><span id="voice-modal-duration">0:00</span></div></div><label class="voice-volume" for="voice-modal-volume"><span aria-hidden="true">&#9835;</span><span class="sr-only">Volume</span><input id="voice-modal-volume" type="range" min="0" max="1" value="0.8" step="0.05" aria-label="Recording volume" disabled></label></div><p class="voice-modal-status" id="voice-modal-status" role="status" aria-live="polite"></p></div></div>
+    -->
+    <aside class="voice-audio-guide" aria-label="Voice recording file guide"><p>Record your voice message and save it in <code>assets/audio/</code> as:</p><ul><li><code>voice-message.mp3</code> (your featured message for Becky)</li></ul></aside>
+  </main>
+</body>
+</html>

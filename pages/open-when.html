@@ -1,0 +1,67 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3B101F">
+  <meta name="description" content="Open When..., a little piece of Our Little Forever for Becky.">
+  <title>Open When... | Our Little Forever</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Great+Vibes&amp;family=Poppins:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/feature-pages.css">
+  <link rel="stylesheet" href="../css/open-when.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../js/open-when.js" defer></script>
+</head>
+<body class="experience-page experience-page--open-when">
+  <header class="site-header experience-header">
+    <a class="brand" href="../index.html" aria-label="Our Little Forever home"><span class="brand__mark" aria-hidden="true">&#9829;</span><span>Our Little <em>Forever</em></span></a>
+    <div class="experience-header__copy"><h1>Open When...</h1><p>For my beautiful Becky <span aria-hidden="true">&#10084;&#65039;</span></p></div>
+    <a class="experience-back" href="../index.html?return=homepage#letters" data-return-previous data-return-target="letters"><span aria-hidden="true">&#8592;</span> Back to Our Little Forever</a>
+  </header>
+  <main class="homepage feature-main" aria-label="Open When...">
+    <section class="open-when-section content-section" id="open-when" aria-labelledby="open-when-title">
+      <span class="open-when-glow open-when-glow--one" aria-hidden="true"></span><span class="open-when-glow open-when-glow--two" aria-hidden="true"></span>
+      <span class="open-when-floating-heart open-when-floating-heart--one" aria-hidden="true">&#9825;</span><span class="open-when-floating-heart open-when-floating-heart--two" aria-hidden="true">&#10084;</span><span class="open-when-floating-heart open-when-floating-heart--three" aria-hidden="true">&#9825;</span>
+      <div class="open-when-heading scroll-reveal">
+        <p class="section-kicker">Little letters, lots of love</p>
+        <h2 id="open-when-title">Open <em>When...</em></h2>
+        <p class="open-when-subtitle">Because I know there will be moments when you need a little reminder that someone loves you, believes in you, and is always cheering for you.</p>
+        <p class="open-when-support">Every envelope holds a little piece of my heart, saved for a moment when you might need it.</p>
+      </div>
+      <section class="letter-progress scroll-reveal" aria-label="Letter discovery progress">
+        <p class="letter-progress__eyebrow">Little Letters, Lots of Love</p><p class="letter-progress__count" id="letter-progress-count" aria-live="polite">0 of 10 letters discovered &#10084;&#65039;</p>
+        <div class="letter-progress__track" id="letter-progress" role="progressbar" aria-label="Letters discovered" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span id="letter-progress-fill"></span></div>
+        <p class="letter-progress__milestone" id="letter-progress-milestone" aria-live="polite">Every little letter is waiting for the right moment.</p>
+      </section>
+      <button class="letter-surprise-button scroll-reveal" id="letter-surprise-button" type="button">Babe, Open a Little Surprise <span aria-hidden="true">&#10084;&#65039;</span></button>
+      <div class="letter-categories" id="open-when-categories" aria-label="Letters organized by moment"></div>
+      <div class="letter-favourites" role="region" aria-labelledby="letter-favourites-title">
+        <header class="letter-section-heading scroll-reveal"><p class="section-kicker">The notes you hold close</p><h2 id="letter-favourites-title">Letters I'll Keep Close to My Heart <span aria-hidden="true">&#10084;&#65039;</span></h2></header>
+        <p class="letter-favourites-empty" id="letter-favourites-empty">Some letters will always deserve a special place in your heart. Save the ones you love most. &#10084;&#65039;</p>
+        <div class="letter-favourites-grid" id="letter-favourites-grid" aria-label="Favourite letters"></div>
+      </div>
+      <section class="secret-letter-section" id="secret-letter-section" aria-labelledby="secret-letter-heading" hidden>
+        <p class="section-kicker">A note that waited just for you</p><h2 id="secret-letter-heading">A Little Something You Weren't Expecting...</h2>
+        <p class="secret-letter-intro">You found every little letter. One last piece of my heart is ready when you are.</p>
+        <button class="open-when-envelope secret-letter-envelope" id="secret-letter-envelope" type="button" data-letter-id="secret-letter" aria-haspopup="dialog"><span class="open-when-envelope__shape" aria-hidden="true"><span class="open-when-envelope__letter">For you, always</span><span class="open-when-envelope__flap"></span><span class="open-when-envelope__seal" aria-hidden="true">&#10022;</span></span><span class="open-when-envelope__title">A Little Something You Weren't Expecting...</span><span class="open-when-envelope__preview">A final note, saved for this moment.</span></button>
+      </section>
+      <footer class="open-when-closing scroll-reveal"><span aria-hidden="true">&#10022; &nbsp; &#9829; &nbsp; &#10022;</span><h2>Some letters are written with ink. Others are written with love.</h2><p>These are just a few things I wish I could tell you every day.</p><p class="open-when-closing__signature">With all my love, Edgar. <span aria-hidden="true">&#10084;&#65039;</span></p></footer>
+    </section>
+    <div class="open-when-modal" id="open-when-modal" hidden>
+      <article class="open-when-paper" id="open-when-paper" role="dialog" aria-modal="true" aria-live="polite" aria-labelledby="open-when-paper-title" aria-describedby="open-when-paper-message" tabindex="-1">
+        <button class="open-when-modal-close" id="open-when-close" type="button" aria-label="Close letter">&#215;</button>
+        <div class="open-when-paper__ornament" aria-hidden="true"><span></span><i>&#10022;</i><span></span></div>
+        <p class="open-when-paper__eyebrow">A LITTLE LETTER FOR YOU</p><h2 id="open-when-paper-title"></h2><p class="open-when-paper__message" id="open-when-paper-message"></p>
+        <p class="open-when-paper__signature" id="open-when-paper-signature">Forever yours, <span>Edgar</span> <i aria-hidden="true">&#9829;</i></p>
+        <button class="letter-favourite-toggle" id="letter-favourite-toggle" type="button" aria-pressed="false"><span aria-hidden="true">&#9825;</span><span>Keep this letter close</span></button>
+        <button class="open-when-close" id="open-when-back" type="button"><span aria-hidden="true">&#8592;</span> Back to the letters</button>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
+
