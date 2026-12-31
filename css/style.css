@@ -829,8 +829,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 86px; }
   .voice-play:hover:not(:disabled) { transform: none; }
 }
 
-.secret-trigger { display: grid; width: 34px; height: 34px; place-items: center; margin-top: 16px; border: 1px solid rgba(232,166,181,.24); border-radius: 50%; background: rgba(255,247,240,.035); color: rgba(232,166,181,.74); cursor: pointer; animation: secret-heartbeat 3.2s ease-in-out infinite; transition: border-color .25s ease, color .25s ease, box-shadow .25s ease, transform .25s ease; }
-.secret-trigger span { font-size: .75rem; }
+.secret-trigger { display: inline-flex; max-width: 100%; min-height: 38px; align-items: center; justify-content: center; gap: 9px; margin-top: 16px; padding: 4px 13px; border: 1px solid rgba(232,166,181,.24); border-radius: 999px; background: rgba(255,247,240,.035); color: rgba(232,166,181,.74); cursor: pointer; animation: secret-heartbeat 3.2s ease-in-out infinite; transition: border-color .25s ease, color .25s ease, box-shadow .25s ease, transform .25s ease; }
+.secret-trigger__heart { font-size: .75rem; }
+.secret-trigger__hint { color: rgba(255,247,240,.72); font-family: var(--script-font); font-size: 1.12rem; line-height: 1.1; }
 .secret-trigger:hover { transform: scale(1.08); border-color: rgba(232,166,181,.65); color: var(--soft-pink); box-shadow: 0 0 18px rgba(232,166,181,.2); }
 .secret-trigger:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
 .secret-trigger[aria-expanded="true"] { color: var(--soft-pink); box-shadow: 0 0 18px rgba(232,166,181,.22); }
