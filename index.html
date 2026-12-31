@@ -1,265 +1,1038 @@
 ﻿<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#3B101F">
-  <meta name="description" content="A little something from Edgar's heart, made with love for Becky.">
-  <title>Our Little Forever | Edgar &amp; Becky</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Great+Vibes&amp;family=Poppins:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/animations.css">
-  <link rel="stylesheet" href="css/feature-pages.css">
-  <script src="js/main.js" defer></script>
-</head>
-<body>
-  <section class="opening" id="opening" aria-label="Welcome">
-    <div class="ambient ambient--one" aria-hidden="true"></div><div class="ambient ambient--two" aria-hidden="true"></div>
-    <div class="stars" id="stars" aria-hidden="true"></div><div class="opening__frame" aria-hidden="true"></div>
-    <section class="welcome" aria-labelledby="page-title">
-      <p class="eyebrow reveal reveal--one">A little something from my heart</p>
-      <div class="heart-wrap reveal reveal--two" aria-hidden="true"><span class="heart-glow"></span><span class="heart"></span></div>
-      <h1 class="title reveal reveal--three" id="page-title">Our Little <em>Forever</em></h1>
-      <p class="subtitle reveal reveal--four">A story written by two hearts.</p>
-      <p class="dedication reveal reveal--five">For my beautiful Becky <span aria-hidden="true">&#9829;</span></p>
-      <div class="ornament reveal reveal--five" aria-hidden="true"><i></i><span>&#10022;</span><i></i></div>
-      <p class="intro reveal reveal--six">Some moments are too beautiful to simply become memories.<br class="desktop-break"> Some people become a part of your heart.<br class="desktop-break"> This little space is dedicated to you, to us, and to every beautiful moment we've shared.</p>
-      <button class="open-button reveal reveal--seven" id="open-surprise" type="button"><span>Open Your Surprise, Babe</span><span class="button-heart" aria-hidden="true">&#9829;</span></button>
-    </section>
-    <p class="footer-note">Made with love, just for you.</p>
-    <section class="arrival" id="arrival" aria-live="polite" aria-hidden="true" aria-labelledby="arrival-title">
-      <p class="arrival__eyebrow">And so, our story continues&hellip;</p><h2 id="arrival-title">Welcome to <em>us.</em></h2>
-      <span class="arrival__line" aria-hidden="true"></span><p class="arrival__copy">The rest of our little forever is waiting to be written.</p>
-      <div class="arrival-counter" aria-label="Time together since January 10, 2026"><p class="arrival-counter__label">Every day with you is a little more special</p><div class="arrival-counter__values"><p><strong id="arrival-years">0</strong><span>Years</span></p><p><strong id="arrival-months">0</strong><span>Months</span></p><p><strong id="arrival-days">0</strong><span>Days</span></p></div><p class="arrival-counter__since">Since January 10, 2026 <span aria-hidden="true">&#10084;&#65039;</span></p></div>
-      <p class="arrival__summary">Inside: our story and journey, little memories, songs, letters, reasons I love you, and hopes for tomorrow.</p>
-      <button class="arrival__continue" id="arrival-continue" type="button">Step inside, Becky <span aria-hidden="true">&#8599;</span></button>
-      <p class="arrival__signature">With all my heart, <span>Edgar</span></p>
-    </section>
-  </section>
-
-  <main class="homepage" id="home" aria-label="Our Little Forever home" hidden>
-    <header class="site-header">
-      <a class="brand" href="#home" aria-label="Our Little Forever home"><span class="brand__mark" aria-hidden="true">&#9829;</span><span>Our Little <em>Forever</em></span></a>
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a href="#story">Our Story</a><a href="#journey">Our Journey</a><a href="#scrapbook">Scrapbook</a><a href="#songs">Our Songs</a><a href="#letters">Love Letters</a>
-      </nav>
-    </header>
-    <section class="home-hero" id="home-top" aria-labelledby="hero-title">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-copy scroll-reveal"><p class="section-kicker">My favourite person</p>
-        <h1 id="hero-title">Every love story is beautiful,<br><em>but ours is my favourite.</em></h1>
-        <p class="hero-greeting">Hello, my beautiful Becky <span aria-hidden="true">&#9829;</span></p>
-        <p class="hero-description">This little corner of the world belongs to you and me. A collection of memories, little moments, songs, and words that could never fully explain how much you mean to me.</p>
-        <a class="text-link" href="#story">Explore Our Story <span aria-hidden="true">&#8599;</span></a>
-      </div>
-      <div class="hero-photo-wrap scroll-reveal" aria-label="A portrait of Becky outdoors">
-        <div class="hero-photo" id="hero-photo"><img src="assets/images/hero/becky-portrait.jpg" alt="Becky smiling outdoors" id="couple-photo" width="1350" height="1800" loading="eager" decoding="async" fetchpriority="high">
-          <div class="photo-placeholder" id="photo-placeholder" aria-hidden="true"><span class="placeholder-sun"></span><span class="placeholder-horizon"></span><span class="placeholder-script">our favourite<br>kind of together</span><span class="placeholder-caption">A little space for our favourite photo</span></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#3B101F" />
+    <meta
+      name="description"
+      content="A little something from Edgar's heart, made with love for Becky."
+    />
+    <title>Our Little Forever | Edgar &amp; Becky</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Great+Vibes&amp;family=Poppins:wght@300;400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/feature-pages.css" />
+  <link rel="stylesheet" href="css/music-controller.css" />
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <section class="opening" id="opening" aria-label="Welcome">
+      <div class="ambient ambient--one" aria-hidden="true"></div>
+      <div class="ambient ambient--two" aria-hidden="true"></div>
+      <div class="stars" id="stars" aria-hidden="true"></div>
+      <div class="opening__frame" aria-hidden="true"></div>
+      <section class="welcome" aria-labelledby="page-title">
+        <p class="eyebrow reveal reveal--one">
+          A little something from my heart
+        </p>
+        <div class="heart-wrap reveal reveal--two" aria-hidden="true">
+          <span class="heart-glow"></span><span class="heart"></span>
         </div>
-        <span class="photo-corner photo-corner--tl" aria-hidden="true"></span><span class="photo-corner photo-corner--br" aria-hidden="true"></span><span class="photo-note">my favourite view <i aria-hidden="true">&#9829;</i></span>
-      </div>
-      <span class="hero-side-note" aria-hidden="true">Edgar &amp; Rebecca &middot; since January 2026</span>
-    </section>
-    <section class="story-section content-section" id="story" aria-labelledby="story-title">
-      <div class="story-mark scroll-reveal" aria-hidden="true"><span>&#9829;</span><i></i></div>
-      <div class="story-copy scroll-reveal"><p class="section-kicker">The beginning of us</p><h2 id="story-title">How It All <em>Began</em></h2>
-        <p>January 2026 marked the beginning of a chapter I never knew would become this special. Somewhere along the way, you became my favourite person, my happiness, and someone I genuinely want beside me.</p>
-        <a class="text-link" href="#journey">Explore Our Journey <span aria-hidden="true">&#8599;</span></a>
-      </div><div class="story-aside scroll-reveal" aria-hidden="true"><span>01</span><i></i><p>the first page<br>of forever</p></div>
-    
-      <aside class="experience-invitation scroll-reveal"><p class="experience-invitation__message">But babe, those are only a few of the reasons you mean so much to me...</p><a class="experience-invitation__link" href="pages/reasons.html" data-store-return-position>Discover Why I Love You &#10084;&#65039; <span aria-hidden="true">&#8599;</span></a></aside>
-</section>
-    <section class="journey-section content-section" id="journey" aria-labelledby="journey-title">
-      <div class="section-heading journey-heading scroll-reveal">
-        <p class="section-kicker">A story still unfolding</p>
-        <h2 id="journey-title">Our <em>Journey</em></h2>
-        <p class="journey-subtitle">Every little moment brought us closer to this beautiful story.</p>
-        <p class="journey-intro">From the beginning, every conversation, every laugh, every little moment has become part of a story I never want to forget. And this is only the beginning.</p>
-      </div>
-      <div class="timeline" aria-label="Our journey through 2026">
-        <article class="timeline-entry timeline-entry--left timeline-entry--beginning scroll-reveal">
-          <div class="timeline-card"><span class="timeline-date">January <i>2026</i></span><h3>The first page</h3><p>January 2026 is where our story began. A memory from this month will live here.</p><figure class="timeline-image timeline-image--january"><img class="timeline-photo" src="assets/images/scrapbook/january/january-2026.jpg" alt="A January 2026 photo for our timeline" loading="lazy" decoding="async"><span class="timeline-image__sun"></span><span class="timeline-image__land"></span><figcaption>January 2026</figcaption></figure><span class="timeline-placeholder-label">Real memories coming soon</span></div>
-          <span class="timeline-marker" aria-hidden="true"><i></i></span><span class="timeline-spacer" aria-hidden="true"></span>
-        </article>
-        <article class="timeline-entry timeline-entry--right scroll-reveal">
-          <div class="timeline-card"><span class="timeline-date">February <i>2026</i></span><h3>A page for February</h3><p>A memory from this month will live here.</p><figure class="timeline-image timeline-image--february"><img class="timeline-photo" src="assets/images/scrapbook/february/february-2026.jpg" alt="A February 2026 photo for our timeline" loading="lazy" decoding="async"><span class="timeline-image__sun"></span><span class="timeline-image__land"></span><figcaption>February 2026</figcaption></figure><span class="timeline-placeholder-label">Real memories coming soon</span></div>
-          <span class="timeline-marker" aria-hidden="true"><i></i></span><span class="timeline-spacer" aria-hidden="true"></span>
-        </article>
-        <article class="timeline-entry timeline-entry--left scroll-reveal">
-          <div class="timeline-card"><span class="timeline-date">March <i>2026</i></span><h3>A page for March</h3><p>One of the little moments worth remembering.</p><figure class="timeline-image timeline-image--march"><img class="timeline-photo" src="assets/images/scrapbook/march/march-2026.jpg" alt="A March 2026 photo for our timeline" loading="lazy" decoding="async"><span class="timeline-image__sun"></span><span class="timeline-image__land"></span><figcaption>March 2026</figcaption></figure><span class="timeline-placeholder-label">Real memories coming soon</span></div>
-          <span class="timeline-marker" aria-hidden="true"><i></i></span><span class="timeline-spacer" aria-hidden="true"></span>
-        </article>
-        <article class="timeline-entry timeline-entry--right scroll-reveal">
-          <div class="timeline-card"><span class="timeline-date">April <i>2026</i></span><h3>A page for April</h3><p>Our story has another page to fill.</p><figure class="timeline-image timeline-image--april"><img class="timeline-photo" src="assets/images/scrapbook/april/april-2026.jpg" alt="An April 2026 photo for our timeline" loading="lazy" decoding="async"><span class="timeline-image__sun"></span><span class="timeline-image__land"></span><figcaption>April 2026</figcaption></figure><span class="timeline-placeholder-label">Real memories coming soon</span></div>
-          <span class="timeline-marker" aria-hidden="true"><i></i></span><span class="timeline-spacer" aria-hidden="true"></span>
-        </article>
-        <article class="timeline-entry timeline-entry--left scroll-reveal">
-          <div class="timeline-card"><span class="timeline-date">May <i>2026</i></span><h3>A page for May</h3><p>A memory from this month will live here.</p><figure class="timeline-image timeline-image--may"><img class="timeline-photo" src="assets/images/scrapbook/may/may-2026.jpg" alt="A May 2026 photo for our timeline" loading="lazy" decoding="async"><span class="timeline-image__sun"></span><span class="timeline-image__land"></span><figcaption>May 2026</figcaption></figure><span class="timeline-placeholder-label">Real memories coming soon</span></div>
-          <span class="timeline-marker" aria-hidden="true"><i></i></span><span class="timeline-spacer" aria-hidden="true"></span>
-        </article>
-        <article class="timeline-entry timeline-entry--right scroll-reveal">
-          <div class="timeline-card"><span class="timeline-date">June <i>2026</i></span><h3>A page for June</h3><p>One of the little moments worth remembering.</p><figure class="timeline-image timeline-image--june"><img class="timeline-photo" src="assets/images/scrapbook/june/june-2026.jpg" alt="A June 2026 photo for our timeline" loading="lazy" decoding="async"><span class="timeline-image__sun"></span><span class="timeline-image__land"></span><figcaption>June 2026</figcaption></figure><span class="timeline-placeholder-label">Real memories coming soon</span></div>
-          <span class="timeline-marker" aria-hidden="true"><i></i></span><span class="timeline-spacer" aria-hidden="true"></span>
-        </article>
-        <article class="timeline-entry timeline-entry--left scroll-reveal">
-          <div class="timeline-card"><span class="timeline-date">July <i>2026</i></span><h3>A page for July</h3><p>Our story has another page to fill.</p><figure class="timeline-image timeline-image--july"><img class="timeline-photo" src="assets/images/scrapbook/july/july-2026.jpg" alt="A July 2026 photo for our timeline" loading="lazy" decoding="async"><span class="timeline-image__sun"></span><span class="timeline-image__land"></span><figcaption>July 2026</figcaption></figure><span class="timeline-placeholder-label">Real memories coming soon</span></div>
-          <span class="timeline-marker" aria-hidden="true"><i></i></span><span class="timeline-spacer" aria-hidden="true"></span>
-        </article>
-        <article class="timeline-entry timeline-entry--right scroll-reveal">
-          <div class="timeline-card"><span class="timeline-date">August <i>2026</i></span><h3>A page for August</h3><p>A memory from this month will live here.</p><figure class="timeline-image timeline-image--august"><img class="timeline-photo" src="assets/images/scrapbook/august/august-2026.jpg" alt="An August 2026 photo for our timeline" loading="lazy" decoding="async"><span class="timeline-image__sun"></span><span class="timeline-image__land"></span><figcaption>August 2026</figcaption></figure><span class="timeline-placeholder-label">Real memories coming soon</span></div>
-          <span class="timeline-marker" aria-hidden="true"><i></i></span><span class="timeline-spacer" aria-hidden="true"></span>
-        </article>
-        <article class="timeline-entry timeline-entry--left scroll-reveal">
-          <div class="timeline-card"><span class="timeline-date">September <i>2026</i></span><h3>A page for September</h3><p>One of the little moments worth remembering.</p><figure class="timeline-image timeline-image--september"><img class="timeline-photo" src="assets/images/scrapbook/september/september-2026.jpg" alt="A September 2026 photo for our timeline" loading="lazy" decoding="async"><span class="timeline-image__sun"></span><span class="timeline-image__land"></span><figcaption>September 2026</figcaption></figure><span class="timeline-placeholder-label">Real memories coming soon</span></div>
-          <span class="timeline-marker" aria-hidden="true"><i></i></span><span class="timeline-spacer" aria-hidden="true"></span>
-        </article>
-        <article class="timeline-entry timeline-entry--right scroll-reveal">
-          <div class="timeline-card"><span class="timeline-date">October <i>2026</i></span><h3>A page for October</h3><p>Our story has another page to fill.</p><figure class="timeline-image timeline-image--october"><img class="timeline-photo" src="assets/images/scrapbook/october/october-2026.jpg" alt="An October 2026 photo for our timeline" loading="lazy" decoding="async"><span class="timeline-image__sun"></span><span class="timeline-image__land"></span><figcaption>October 2026</figcaption></figure><span class="timeline-placeholder-label">Real memories coming soon</span></div>
-          <span class="timeline-marker" aria-hidden="true"><i></i></span><span class="timeline-spacer" aria-hidden="true"></span>
-        </article>
-        <article class="timeline-entry timeline-entry--left scroll-reveal">
-          <div class="timeline-card"><span class="timeline-date">November <i>2026</i></span><h3>A page for November</h3><p>A memory from this month will live here.</p><figure class="timeline-image timeline-image--november"><img class="timeline-photo" src="assets/images/scrapbook/november/november-2026.jpg" alt="A November 2026 photo for our timeline" loading="lazy" decoding="async"><span class="timeline-image__sun"></span><span class="timeline-image__land"></span><figcaption>November 2026</figcaption></figure><span class="timeline-placeholder-label">Real memories coming soon</span></div>
-          <span class="timeline-marker" aria-hidden="true"><i></i></span><span class="timeline-spacer" aria-hidden="true"></span>
-        </article>
-        <article class="timeline-entry timeline-entry--right scroll-reveal">
-          <div class="timeline-card"><span class="timeline-date">December <i>2026</i></span><h3>A page for December</h3><p>Our story has another page to fill.</p><figure class="timeline-image timeline-image--december"><img class="timeline-photo" src="assets/images/scrapbook/december/december-2026.jpg" alt="A December 2026 photo for our timeline" loading="lazy" decoding="async"><span class="timeline-image__sun"></span><span class="timeline-image__land"></span><figcaption>December 2026</figcaption></figure><span class="timeline-placeholder-label">Real memories coming soon</span></div>
-          <span class="timeline-marker" aria-hidden="true"><i></i></span><span class="timeline-spacer" aria-hidden="true"></span>
-        </article>
-      </div>
-      <p class="timeline-endnote scroll-reveal">And this is only the beginning <span aria-hidden="true">&#9829;</span></p>
-    
-      <aside class="experience-invitation scroll-reveal"><p class="experience-invitation__message">We've already made some beautiful memories. But babe, I think the best chapters are still waiting for us...</p><a class="experience-invitation__link" href="pages/tomorrow.html" data-store-return-position>Take a Glimpse Into Our Tomorrow &#10024; <span aria-hidden="true">&#8599;</span></a></aside>
-</section>
-    <section class="scrapbook-section content-section" id="scrapbook" aria-labelledby="scrapbook-title">
-      <div class="scrapbook-copy scroll-reveal"><p class="section-kicker">Kept close, always</p><h2 id="scrapbook-title">Our Memories,<br><em>Between the Pages</em></h2><p>Some moments deserve more than a place in a gallery. They deserve their own little book.</p><a class="outline-button" href="pages/scrapbook.html" data-store-return-position>See Our Scrapbook <span aria-hidden="true">&#8599;</span></a></div>
-      <div class="book-scene scroll-reveal" aria-label="Decorative preview of an open scrapbook"><div class="book-shadow"></div><div class="scrapbook-book">
-        <div class="book-page book-page--left"><span class="book-photo book-photo--one"><i></i></span><span class="book-tape"></span><p class="book-hand">little things<br>we'll keep</p><span class="book-doodle" aria-hidden="true">&#10023;</span></div><div class="book-spine"></div>
-        <div class="book-page book-page--right"><span class="book-photo book-photo--two"><i></i></span><span class="book-photo book-photo--three"><i></i></span><span class="book-sticker" aria-hidden="true">&#9829;</span><p class="book-caption">our story, in pieces</p></div>
-      </div><span class="book-flower" aria-hidden="true">&#10047;</span></div>
-    </section>
-    <section class="songs-section content-section" id="songs" aria-labelledby="songs-title">
-      <div class="section-heading soundtrack-heading scroll-reveal">
-        <p class="section-kicker">A little soundtrack for us</p>
-        <h2 id="songs-title">Our <em>Soundtrack</em></h2>
-        <p>Some songs just sound a little more beautiful when they remind me of you.</p>
-      </div>
-      <div class="soundtrack-layout">
-        <article class="soundtrack-feature scroll-reveal" aria-labelledby="soundtrack-song-title">
-          <div class="soundtrack-feature__top"><span>Playing from my heart</span><span class="soundtrack-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
-          <div class="soundtrack-artwork album-art--dance" id="soundtrack-artwork" aria-label="Decorative album artwork placeholder" role="img">
-            <span class="soundtrack-artwork__glow" aria-hidden="true"></span><span class="soundtrack-artwork__title" id="soundtrack-artwork-title" aria-hidden="true">DANCE<br>ALONE</span><span class="soundtrack-artwork__caption">A song that feels like you</span>
-          </div>
-          <div class="soundtrack-feature__details">
-            <p class="soundtrack-label">A song for Becky</p>
-            <h3 id="soundtrack-song-title">Dance Alone</h3>
-            <p class="soundtrack-artist" id="soundtrack-song-artist">Preston Pablo</p>
-            <p class="soundtrack-message" id="soundtrack-song-message">A little reminder that even when we're apart, you're never far from my heart.</p>
-          </div>
-          <audio id="soundtrack-audio" preload="none"></audio>
-          <div class="soundtrack-player" aria-label="Audio player controls">
-            <div class="soundtrack-time-row"><span id="soundtrack-current-time">--:--</span><span id="soundtrack-duration">--:--</span></div>
-            <input class="soundtrack-seek" id="soundtrack-seek" type="range" min="0" max="100" value="0" aria-label="Seek within selected song" disabled>
-            <div class="soundtrack-controls">
-              <button class="soundtrack-skip" id="soundtrack-previous" type="button" aria-label="Select previous song"><span aria-hidden="true">&#9198;</span></button>
-              <button class="soundtrack-play" id="soundtrack-play" type="button" aria-label="Audio file not added yet" disabled><span class="soundtrack-play__icon" aria-hidden="true">&#9654;</span><span class="soundtrack-play__label">Audio not added</span></button>
-              <button class="soundtrack-skip" id="soundtrack-next" type="button" aria-label="Select next song"><span aria-hidden="true">&#9197;</span></button>
-            </div>
-            <p class="soundtrack-status" id="soundtrack-status" aria-live="polite">Add an authorized audio file to enable playback.</p>
-            <a class="soundtrack-listen-link" id="soundtrack-listen-link" href="#songs" target="_blank" rel="noopener noreferrer" hidden>Listen to this song <span aria-hidden="true">&#8599;</span></a>
-            <span class="soundtrack-listen-placeholder" id="soundtrack-listen-placeholder">Listening link not added yet</span>
-          </div>
-        </article>
-        <aside class="soundtrack-playlist scroll-reveal" aria-labelledby="playlist-title">
-          <div class="soundtrack-playlist__heading"><div><p class="section-kicker">Four little reminders</p><h3 id="playlist-title">Songs for <em>you</em></h3></div><span class="soundtrack-playlist__heart" aria-hidden="true">&#9829;</span></div>
-          <div class="soundtrack-track-list" id="soundtrack-track-list" role="list" aria-label="Our soundtrack songs"></div>
-          <p class="soundtrack-playlist__note">A few notes that always lead my thoughts back to you. <span aria-hidden="true">&#10022;</span></p>
-        </aside>
-      </div>
-    
-      <aside class="experience-invitation scroll-reveal"><p class="experience-invitation__message">You've heard our songs, but there's one voice I hope you'll never get tired of hearing...</p><a class="experience-invitation__link" href="pages/voice-message.html" data-store-return-position>Listen to Something Special &#10084;&#65039; <span aria-hidden="true">&#8599;</span></a></aside>
-</section>
-    <section class="letters-section letter-section content-section" id="letters" aria-labelledby="letters-title">
-      <div class="letter-intro scroll-reveal">
-        <p class="section-kicker">A little piece of my heart</p>
-        <h2 id="letters-title">My Love <em>Letter</em></h2>
-        <p>Sometimes words are the closest thing to holding someone close. This one is for you, Becky.</p>
-      </div>
-      <div class="letter-experience" id="letter-experience">
-        <div class="envelope-scene" id="envelope-scene">
-          <div class="interactive-envelope" aria-hidden="true">
-            <div class="interactive-envelope__back"></div>
-            <div class="interactive-envelope__note"><span>Dear Becky,</span><i>with all my love</i></div>
-            <div class="interactive-envelope__pocket"></div>
-            <div class="interactive-envelope__flap"></div>
-            <span class="interactive-envelope__seal">&#9829;</span>
-          </div>
-          <button class="open-letter-button" id="open-letter" type="button" aria-controls="love-letter" aria-expanded="false">
-            Open My Letter, Babe <span aria-hidden="true">&#9829;</span>
-          </button>
+        <h1 class="title reveal reveal--three" id="page-title">
+          Our Little <em>Forever</em>
+        </h1>
+        <p class="subtitle reveal reveal--four">
+          A story written by two hearts.
+        </p>
+        <p class="dedication reveal reveal--five">
+          For my beautiful Becky <span aria-hidden="true">&#9829;</span>
+        </p>
+        <div class="ornament reveal reveal--five" aria-hidden="true">
+          <i></i><span>&#10022;</span><i></i>
         </div>
-        <article class="love-letter" id="love-letter" aria-labelledby="love-letter-title" tabindex="-1" hidden>
-          <div class="love-letter__topline" aria-hidden="true"><span></span><i>&#10022;</i><span></span></div>
-          <h3 id="love-letter-title">Dear Becky,</h3>
-          <div class="love-letter__body">
-            <p>Sometimes I sit and think about how beautiful it is that out of all the people in this world, somehow our paths crossed. And honestly, I don't think I will ever fully find the right words to explain how much you mean to me.</p>
-            <p>Since January 2026, you have become such a special part of my life. It's not just about the beautiful moments or the times we laugh together. It's also about knowing that I have someone I genuinely want to grow with, someone I want to understand better every day, and someone I want beside me through everything life brings.</p>
-            <p>I know we won't always agree. Tutakosana sometimes, we might misunderstand each other, and there will be days when things are not as easy as we wish. But I want you to know that even on those days, my love for you doesn't disappear. I don't want us to give up on each other just because things get difficult. I want us to keep choosing each other, keep communicating, keep learning, and keep growing together.</p>
-            <p>I pray that God guides us, protects what we are building, and gives us the wisdom and patience to love each other properly. I pray for your dreams, your happiness, your success, and everything your heart wishes for. I want to celebrate your victories, support you through difficult days, and remind you that you never have to face everything alone.</p>
-            <p>Babe, I may not have everything figured out, but one thing I know is that I want to keep writing this story with you. I want more memories, more laughter, more adventures, more random conversations, and more ordinary days that become special simply because they are spent with you.</p>
-            <p>Thank you for being you. Thank you for being part of my life.</p>
-            <p>I love you, Becky. <span class="letter-inline-heart" aria-label="love">&#10084;&#65039;</span></p>
-          </div>
-          <div class="love-letter__signoff"><span>Forever yours,</span><strong>Edgar <i aria-label="love">&#10084;&#65039;</i></strong></div>
-          <button class="close-letter-button" id="close-letter" type="button">Close Letter <span aria-hidden="true">&#8593;</span></button>
-        </article>
-      </div>
-    
-      <aside class="experience-invitation scroll-reveal"><p class="experience-invitation__message">And because I can't always be beside you whenever you need me, I left you a few little letters...</p><a class="experience-invitation__link" href="pages/open-when.html" data-store-return-position>Open These When You Need Me &#128140; <span aria-hidden="true">&#8599;</span></a></aside>
-</section>
-    
-    
-    
-    
-    <footer class="site-footer"><span class="footer-heart" aria-hidden="true">&#9829;</span><p>Made with love, for my beautiful Becky.</p><p class="footer-signoff">Edgar <span aria-label="loves">&#9829;</span> Rebecca</p><button class="secret-trigger" id="secret-trigger" type="button" aria-label="A little secret" aria-controls="secret-overlay" aria-haspopup="dialog"><span aria-hidden="true">&#9829;</span></button><a class="back-top" href="#home-top">Back to the beginning <span aria-hidden="true">&#8593;</span></a></footer>
-    <div class="secret-overlay" id="secret-overlay" hidden>
-      <span class="secret-orbit secret-orbit--one" aria-hidden="true">&#10022;</span>
-      <span class="secret-orbit secret-orbit--two" aria-hidden="true">&#9825;</span>
-      <span class="secret-orbit secret-orbit--three" aria-hidden="true">&#10023;</span>
-      <section class="secret-dialog" role="dialog" aria-modal="true" aria-labelledby="secret-title" tabindex="-1">
-        <div class="secret-dialog__close-row"><button class="secret-close" id="secret-close" type="button" aria-label="Close the secret message"><span aria-hidden="true">&#10005;</span></button></div>
-        <div class="secret-dialog__intro">
-          <span class="secret-dialog__ornament" aria-hidden="true">&#9829;</span>
-          <p class="section-kicker">Hidden, but always meant for you</p>
-          <h2 id="secret-title">You found my little secret, babe. <span aria-hidden="true">&#10084;&#65039;</span></h2>
-          <span class="secret-dialog__rule" aria-hidden="true"></span>
-        </div>
-        <article class="secret-letter" id="secret-letter" aria-label="A private message from Edgar" hidden>
-          <p>My beautiful Becky,</p>
-          <p>If you're reading this, then you've found one more little piece of my heart hidden inside this website.</p>
-          <p>I know I've already written you letters, collected our memories, listed some of the reasons I love you, and even left you a voice message. But somehow, I still feel like there is so much more I want you to know.</p>
-          <p>I don't want this to be just a beautiful website that you open once and forget. I want it to remind you that someone genuinely wants to build something meaningful with you.</p>
-          <p>I know life won't always be perfect. There will be unexpected days, difficult conversations, moments when we don't understand each other, and times when things don't go exactly as planned.</p>
-          <p>But I hope we never forget why we started.</p>
-          <p>I want us to keep laughing at our silly jokes, sharing random thoughts, celebrating each other's wins, praying for each other's dreams, and finding happiness even in the simplest moments.</p>
-          <p>And Becky, if there's one thing I want you to remember, it's this:</p>
-          <p class="secret-letter__emphasis">You are not just someone I want to make memories with. You are someone I want to keep growing with.</p>
-          <p>I don't know what every chapter of our story will look like, but I hope we keep writing it together.</p>
-          <p>I love you, mama. More than this little website could ever explain.</p>
-          <p class="secret-letter__signoff">Forever yours,<br><span>Edgar <i aria-hidden="true">&#10084;&#65039;</i></span></p>
-          <div class="secret-letter__ending">
-            <span aria-hidden="true">&#10022;</span>
-            <h3>This isn't the end of our story...</h3>
-            <p>There's still so much life to live, so many memories to make, and so many reasons to keep choosing each other.</p>
-            <strong>I love you, Becky. <span aria-hidden="true">&#10084;&#65039;</span></strong>
-          </div>
-        </article>
+        <p class="intro reveal reveal--six">
+          Some moments are too beautiful to simply become memories.<br
+            class="desktop-break"
+          />
+          Some people become a part of your heart.<br class="desktop-break" />
+          This little space is dedicated to you, to us, and to every beautiful
+          moment we've shared.
+        </p>
+        <button
+          class="open-button reveal reveal--seven"
+          id="open-surprise"
+          type="button"
+        >
+          <span>Open Your Surprise, Babe</span
+          ><span class="button-heart" aria-hidden="true">&#9829;</span>
+        </button>
       </section>
-    </div>
-  </main>
-</body>
+      <p class="footer-note">Made with love, just for you.</p>
+      <section
+        class="arrival"
+        id="arrival"
+        aria-live="polite"
+        aria-hidden="true"
+        aria-labelledby="arrival-title"
+      >
+        <p class="arrival__eyebrow">And so, our story continues&hellip;</p>
+        <h2 id="arrival-title">Welcome to <em>us.</em></h2>
+        <span class="arrival__line" aria-hidden="true"></span>
+        <p class="arrival__copy">
+          The rest of our little forever is waiting to be written.
+        </p>
+        <div
+          class="arrival-counter"
+          aria-label="Time together since January 10, 2026"
+        >
+          <p class="arrival-counter__label">
+            Every day with you is a little more special
+          </p>
+          <div class="arrival-counter__values">
+            <p><strong id="arrival-years">0</strong><span>Years</span></p>
+            <p><strong id="arrival-months">0</strong><span>Months</span></p>
+            <p><strong id="arrival-days">0</strong><span>Days</span></p>
+          </div>
+          <p class="arrival-counter__since">
+            Since January 10, 2026
+            <span aria-hidden="true">&#10084;&#65039;</span>
+          </p>
+        </div>
+        <p class="arrival__summary">
+          Inside: our story and journey, little memories, songs, letters,
+          reasons I love you, and hopes for tomorrow.
+        </p>
+        <button class="arrival__continue" id="arrival-continue" type="button">
+          Step inside, Becky <span aria-hidden="true">&#8599;</span>
+        </button>
+        <p class="arrival__signature">With all my heart, <span>Edgar</span></p>
+      </section>
+    </section>
+
+    <main
+      class="homepage"
+      id="home"
+      aria-label="Our Little Forever home"
+      hidden
+    >
+      <header class="site-header">
+        <a class="brand" href="#home" aria-label="Our Little Forever home"
+          ><span class="brand__mark" aria-hidden="true">&#9829;</span
+          ><span>Our Little <em>Forever</em></span></a
+        >
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Open navigation"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+          <a href="#story">Our Story</a>
+          <a href="#journey">Our Journey</a>
+          <a href="#scrapbook">Scrapbook</a>
+          <a href="#songs">Our Songs</a>
+          <a href="#letters">Love Letters</a>
+        </nav>
+      </header>
+      <section class="home-hero" id="home-top" aria-labelledby="hero-title">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-copy scroll-reveal">
+          <p class="section-kicker">My favourite person</p>
+          <h1 id="hero-title">
+            Every love story is beautiful,<br /><em
+              >but ours is my favourite.</em
+            >
+          </h1>
+          <p class="hero-greeting">
+            Hello, my beautiful Becky <span aria-hidden="true">&#9829;</span>
+          </p>
+          <p class="hero-description">
+            This little corner of the world belongs to you and me. A collection
+            of memories, little moments, songs, and words that could never fully
+            explain how much you mean to me.
+          </p>
+          <a class="text-link" href="#story"
+            >Explore Our Story <span aria-hidden="true">&#8599;</span></a
+          >
+        </div>
+        <div
+          class="hero-photo-wrap scroll-reveal"
+          aria-label="A portrait of Becky outdoors"
+        >
+          <div class="hero-photo" id="hero-photo">
+            <img
+              src="assets/images/hero/favorite.jpg"
+              alt="Becky smiling outdoors"
+              id="couple-photo"
+              width="1350"
+              height="1800"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+            />
+            <div
+              class="photo-placeholder"
+              id="photo-placeholder"
+              aria-hidden="true"
+            >
+              <span class="placeholder-sun"></span>
+              <span class="placeholder-horizon"></span>
+              <span class="placeholder-script"
+                >our favourite<br />kind of together</span
+              >
+              <span class="placeholder-caption"
+                >A little space for our favourite photo</span
+              >
+            </div>
+          </div>
+          <span class="photo-corner photo-corner--tl" aria-hidden="true"></span>
+          <span class="photo-corner photo-corner--br" aria-hidden="true"></span>
+          <span class="photo-note">
+            my favourite view <i aria-hidden="true">&#9829;</i>
+          </span>
+        </div>
+        <span class="hero-side-note" aria-hidden="true">
+          Edgar &amp; Rebecca &middot; since January 2026
+        </span>
+      </section>
+      <section
+        class="story-section content-section"
+        id="story"
+        aria-labelledby="story-title"
+      >
+        <div class="story-mark scroll-reveal" aria-hidden="true">
+          <span>&#9829;</span><i></i>
+        </div>
+        <div class="story-copy scroll-reveal">
+          <p class="section-kicker">The beginning of us</p>
+          <h2 id="story-title">How It All <em>Began</em></h2>
+          <p>
+            January 2026 marked the beginning of a chapter I never knew would
+            become this special. Somewhere along the way, you became my
+            favourite person, my happiness, and someone I genuinely want beside
+            me.
+          </p>
+          <a class="text-link" href="#journey">
+            Explore Our Journey
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+        <div class="story-aside scroll-reveal" aria-hidden="true">
+          <span>01</span><i></i>
+          <p>the first page<br />of forever</p>
+        </div>
+
+        <aside class="experience-invitation scroll-reveal">
+          <p class="experience-invitation__message">
+            But babe, those are only a few of the reasons you mean so much to
+            me...
+          </p>
+          <a
+            class="experience-invitation__link"
+            href="pages/reasons.html"
+            data-store-return-position
+            >Discover Why I Love You &#10084;&#65039;
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </aside>
+      </section>
+      <section
+        class="journey-section content-section"
+        id="journey"
+        aria-labelledby="journey-title"
+      >
+        <div class="section-heading journey-heading scroll-reveal">
+          <p class="section-kicker">A story still unfolding</p>
+          <h2 id="journey-title">Our <em>Journey</em></h2>
+          <p class="journey-subtitle">
+            Every little moment brought us closer to this beautiful story.
+          </p>
+          <p class="journey-intro">
+            From the beginning, every conversation, every laugh, every little
+            moment has become part of a story I never want to forget. And this
+            is only the beginning.
+          </p>
+        </div>
+        <div class="timeline" aria-label="Our journey through 2026">
+          <article
+            class="timeline-entry timeline-entry--left timeline-entry--beginning scroll-reveal"
+          >
+            <div class="timeline-card">
+              <span class="timeline-date">January <i>2026</i></span>
+              <h3>The day our story began</h3>
+              <p>A bright beginning, and the first page of us.</p>
+              <figure class="timeline-image timeline-image--january">
+                <img
+                  class="timeline-photo"
+                  src="assets/images/scrapbook/january/january-2026.jpg"
+                  alt="A January 2026 photo for our timeline"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="timeline-image__sun"></span>
+                <span class="timeline-image__land"></span>
+                <figcaption>January 2026</figcaption>
+              </figure>
+              <span class="timeline-placeholder-label">
+                Real memories coming soon
+              </span>
+            </div>
+            <span class="timeline-marker" aria-hidden="true"><i></i></span>
+            <span class="timeline-spacer" aria-hidden="true"></span>
+          </article>
+          <article class="timeline-entry timeline-entry--right scroll-reveal">
+            <div class="timeline-card">
+              <span class="timeline-date">February <i>2026</i></span>
+              <h3>Us, in every shade</h3>
+              <p>Even in black and white, you make everything feel warm.</p>
+              <figure class="timeline-image timeline-image--february">
+                <img
+                  class="timeline-photo"
+                  src="assets/images/scrapbook/february/february-2026.jpg"
+                  alt="A February 2026 photo for our timeline"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="timeline-image__sun"></span>
+                <span class="timeline-image__land"></span>
+                <figcaption>February 2026</figcaption>
+              </figure>
+              <span class="timeline-placeholder-label">
+                Real memories coming soon
+              </span>
+            </div>
+            <span class="timeline-marker" aria-hidden="true"><i></i> </span>
+            <span class="timeline-spacer" aria-hidden="true"></span>
+          </article>
+          <article class="timeline-entry timeline-entry--left scroll-reveal">
+            <div class="timeline-card">
+              <span class="timeline-date">March <i>2026</i></span>
+              <h3>Under the same sky</h3>
+              <p>A little selfie, a big piece of my heart.</p>
+              <figure class="timeline-image timeline-image--march">
+                <img
+                  class="timeline-photo"
+                  src="assets/images/scrapbook/march/march-2026.jpg"
+                  alt="A March 2026 photo for our timeline"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="timeline-image__sun"></span>
+                <span class="timeline-image__land"></span>
+                <figcaption>March 2026</figcaption>
+              </figure>
+              <span class="timeline-placeholder-label">
+                Real memories coming soon
+              </span>
+            </div>
+            <span class="timeline-marker" aria-hidden="true"><i></i></span>
+            <span class="timeline-spacer" aria-hidden="true"></span>
+          </article>
+          <article class="timeline-entry timeline-entry--right scroll-reveal">
+            <div class="timeline-card">
+              <span class="timeline-date">April <i>2026</i></span>
+              <h3>Your light in every color</h3>
+              <p>Watching you shine is always a favorite moment.</p>
+              <figure class="timeline-image timeline-image--april">
+                <img
+                  class="timeline-photo"
+                  src="assets/images/scrapbook/april/april-2026.jpg"
+                  alt="An April 2026 photo for our timeline"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="timeline-image__sun"></span>
+                <span class="timeline-image__land"></span>
+                <figcaption>April 2026</figcaption>
+              </figure>
+              <span class="timeline-placeholder-label">
+                Real memories coming soon
+              </span>
+            </div>
+            <span class="timeline-marker" aria-hidden="true"><i></i></span>
+            <span class="timeline-spacer" aria-hidden="true"></span>
+          </article>
+          <article class="timeline-entry timeline-entry--left scroll-reveal">
+            <div class="timeline-card">
+              <span class="timeline-date">May <i>2026</i></span>
+              <h3>A little dinner date</h3>
+              <p>Good food, and your smile across the table.</p>
+              <figure class="timeline-image timeline-image--may">
+                <img
+                  class="timeline-photo"
+                  src="assets/images/scrapbook/may/may-2026.jpg"
+                  alt="A May 2026 photo for our timeline"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="timeline-image__sun"></span>
+                <span class="timeline-image__land"></span>
+                <figcaption>May 2026</figcaption>
+              </figure>
+              <span class="timeline-placeholder-label">
+                Real memories coming soon
+              </span>
+            </div>
+            <span class="timeline-marker" aria-hidden="true"><i></i></span>
+            <span class="timeline-spacer" aria-hidden="true"></span>
+          </article>
+          <article class="timeline-entry timeline-entry--right scroll-reveal">
+            <div class="timeline-card">
+              <span class="timeline-date">June <i>2026</i></span>
+              <h3>The evening you lit up</h3>
+              <p>All dressed up, still the brightest thing there.</p>
+              <figure class="timeline-image timeline-image--june">
+                <img
+                  class="timeline-photo"
+                  src="assets/images/scrapbook/june/june-2026.jpg"
+                  alt="A June 2026 photo for our timeline"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="timeline-image__sun"></span>
+                <span class="timeline-image__land"></span>
+                <figcaption>June 2026</figcaption>
+              </figure>
+              <span class="timeline-placeholder-label">
+                Real memories coming soon
+              </span>
+            </div>
+            <span class="timeline-marker" aria-hidden="true"><i></i></span>
+            <span class="timeline-spacer" aria-hidden="true"></span>
+          </article>
+          <article class="timeline-entry timeline-entry--left scroll-reveal">
+            <div class="timeline-card">
+              <span class="timeline-date">July <i>2026</i></span>
+              <h3>A quiet moment with you</h3>
+              <p>The little, ordinary moments become my favorites.</p>
+              <figure class="timeline-image timeline-image--july">
+                <img
+                  class="timeline-photo"
+                  src="assets/images/scrapbook/july/july-2026.jpg"
+                  alt="A July 2026 photo for our timeline"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="timeline-image__sun"></span>
+                <span class="timeline-image__land"></span>
+                <figcaption>July 2026</figcaption>
+              </figure>
+              <span class="timeline-placeholder-label">
+                Real memories coming soon</span
+              >
+            </div>
+            <span class="timeline-marker" aria-hidden="true"><i></i></span>
+            <span class="timeline-spacer" aria-hidden="true"></span>
+          </article>
+          <article class="timeline-entry timeline-entry--right scroll-reveal">
+            <div class="timeline-card">
+              <span class="timeline-date">August <i>2026</i></span>
+              <h3>Sunshine by the sea</h3>
+              <p>The water was lovely, but you were my favorite view.</p>
+              <figure class="timeline-image timeline-image--august">
+                <img
+                  class="timeline-photo"
+                  src="assets/images/scrapbook/august/august-2026.jpg"
+                  alt="An August 2026 photo for our timeline"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="timeline-image__sun"></span>
+                <span class="timeline-image__land"></span>
+                <figcaption>August 2026</figcaption>
+              </figure>
+              <span class="timeline-placeholder-label">
+                Real memories coming soon</span
+              >
+            </div>
+            <span class="timeline-marker" aria-hidden="true"><i></i></span>
+            <span class="timeline-spacer" aria-hidden="true"></span>
+          </article>
+          <article class="timeline-entry timeline-entry--left scroll-reveal">
+            <div class="timeline-card">
+              <span class="timeline-date">September <i>2026</i></span>
+              <h3>A smile in full color</h3>
+              <p>One of those little moments I keep replaying.</p>
+              <figure class="timeline-image timeline-image--september">
+                <img
+                  class="timeline-photo"
+                  src="assets/images/scrapbook/september/september-2026.jpg"
+                  alt="A September 2026 photo for our timeline"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="timeline-image__sun"></span>
+                <span class="timeline-image__land"></span>
+                <figcaption>September 2026</figcaption>
+              </figure>
+              <span class="timeline-placeholder-label">
+                Real memories coming soon
+              </span>
+            </div>
+            <span class="timeline-marker" aria-hidden="true"><i></i></span>
+            <span class="timeline-spacer" aria-hidden="true"></span>
+          </article>
+          <article class="timeline-entry timeline-entry--right scroll-reveal">
+            <div class="timeline-card">
+              <span class="timeline-date">October <i>2026</i></span>
+              <h3>A day to celebrate you</h3>
+              <p>So proud of every step you take.</p>
+              <figure class="timeline-image timeline-image--october">
+                <img
+                  class="timeline-photo"
+                  src="assets/images/scrapbook/october/october-2026.jpg"
+                  alt="An October 2026 photo for our timeline"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="timeline-image__sun"></span>
+                <span class="timeline-image__land"></span>
+                <figcaption>October 2026</figcaption>
+              </figure>
+              <span class="timeline-placeholder-label">
+                Real memories coming soon
+              </span>
+            </div>
+            <span class="timeline-marker" aria-hidden="true"><i></i></span>
+            <span class="timeline-spacer" aria-hidden="true"></span>
+          </article>
+          <article class="timeline-entry timeline-entry--left scroll-reveal">
+            <div class="timeline-card">
+              <span class="timeline-date">November <i>2026</i></span>
+              <h3>An evening to keep close</h3>
+              <p>Good food, sweet memories, and you beside me.</p>
+              <figure class="timeline-image timeline-image--november">
+                <img
+                  class="timeline-photo"
+                  src="assets/images/scrapbook/november/november-2026.jpg"
+                  alt="A November 2026 photo for our timeline"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="timeline-image__sun"></span>
+                <span class="timeline-image__land"></span>
+                <figcaption>November 2026</figcaption>
+              </figure>
+              <span class="timeline-placeholder-label">
+                Real memories coming soon
+              </span>
+            </div>
+            <span class="timeline-marker" aria-hidden="true"><i></i></span>
+            <span class="timeline-spacer" aria-hidden="true"></span>
+          </article>
+          <article class="timeline-entry timeline-entry--right scroll-reveal">
+            <div class="timeline-card">
+              <span class="timeline-date">December <i>2026</i></span>
+              <h3>The year ends with you</h3>
+              <p>My favorite part of every year is loving you.</p>
+              <figure class="timeline-image timeline-image--december">
+                <img
+                  class="timeline-photo"
+                  src="assets/images/scrapbook/december/december-2026.JPG"
+                  alt="A December 2026 photo for our timeline"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="timeline-image__sun"></span>
+                <span class="timeline-image__land"></span>
+                <figcaption>December 2026</figcaption>
+              </figure>
+              <span class="timeline-placeholder-label">
+                Real memories coming soon</span
+              >
+            </div>
+            <span class="timeline-marker" aria-hidden="true"><i></i></span>
+            <span class="timeline-spacer" aria-hidden="true"></span>
+          </article>
+        </div>
+        <p class="timeline-endnote scroll-reveal">
+          And this is only the beginning <span aria-hidden="true">&#9829;</span>
+        </p>
+
+        <aside class="experience-invitation scroll-reveal">
+          <p class="experience-invitation__message">
+            We've already made some beautiful memories. But babe, I think the
+            best chapters are still waiting for us...
+          </p>
+          <a
+            class="experience-invitation__link"
+            href="pages/tomorrow.html"
+            data-store-return-position
+            >Take a Glimpse Into Our Tomorrow &#10024;
+            <span aria-hidden="true">&#8599;</span></a
+          >
+        </aside>
+      </section>
+      <section
+        class="scrapbook-section content-section"
+        id="scrapbook"
+        aria-labelledby="scrapbook-title"
+      >
+        <div class="scrapbook-copy scroll-reveal">
+          <p class="section-kicker">Kept close, always</p>
+          <h2 id="scrapbook-title">
+            Our Memories,<br /><em>Between the Pages</em>
+          </h2>
+          <p>
+            Some moments deserve more than a place in a gallery. They deserve
+            their own little book.
+          </p>
+          <a
+            class="outline-button"
+            href="pages/scrapbook.html"
+            data-store-return-position
+          >
+            See Our Scrapbook
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+        <div
+          class="book-scene scroll-reveal"
+          aria-label="Decorative preview of an open scrapbook"
+        >
+          <div class="book-shadow"></div>
+          <div class="scrapbook-book">
+            <div class="book-page book-page--left">
+              <span class="book-photo book-photo--one">
+                <img
+                  src="assets/images/hero/couple.jpg"
+                  alt="Becky and Edgar smiling together outdoors"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span class="book-tape"></span>
+              <p class="book-hand">little things<br />we'll keep</p>
+              <span class="book-doodle" aria-hidden="true">&#10023;</span>
+            </div>
+            <div class="book-spine"></div>
+            <div class="book-page book-page--right">
+              <span class="book-photo book-photo--two">
+                <img
+                  src="assets/images/hero/becky2.jpg"
+                  alt="Becky smiling outdoors in a white blouse"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span class="book-photo book-photo--three">
+                <img
+                  src="assets/images/hero/becky.jpg"
+                  alt="Becky smiling outdoors in a white blouse"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span class="book-sticker" aria-hidden="true">&#9829;</span>
+              <p class="book-caption">our story, in pieces</p>
+            </div>
+          </div>
+          <span class="book-flower" aria-hidden="true">&#10047;</span>
+        </div>
+      </section>
+      <section
+        class="songs-section content-section"
+        id="songs"
+        aria-labelledby="songs-title"
+      >
+        <div class="section-heading soundtrack-heading scroll-reveal">
+          <p class="section-kicker">A little soundtrack for us</p>
+          <h2 id="songs-title">Our <em>Soundtrack</em></h2>
+          <p>
+            Some songs just sound a little more beautiful when they remind me of
+            you.
+          </p>
+        </div>
+        <div class="soundtrack-layout">
+          <article
+            class="soundtrack-feature scroll-reveal"
+            aria-labelledby="soundtrack-song-title"
+          >
+            <div class="soundtrack-feature__top">
+              <span>Playing from my heart</span>
+              <span class="soundtrack-equalizer" aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+              </span>
+            </div>
+            <div
+              class="soundtrack-artwork album-art--dance"
+              id="soundtrack-artwork"
+              aria-label="Decorative album artwork placeholder"
+              role="img"
+            >
+              <span class="soundtrack-artwork__glow" aria-hidden="true"></span
+              ><span
+                class="soundtrack-artwork__title"
+                id="soundtrack-artwork-title"
+                aria-hidden="true"
+                >DANCE<br />ALONE</span
+              ><span class="soundtrack-artwork__caption"
+                >A song that feels like you</span
+              >
+            </div>
+            <div class="soundtrack-feature__details">
+              <p class="soundtrack-label">A song for Becky</p>
+              <h3 id="soundtrack-song-title">Dance Alone</h3>
+              <p class="soundtrack-artist" id="soundtrack-song-artist">
+                Preston Pablo
+              </p>
+              <p class="soundtrack-message" id="soundtrack-song-message">
+                A little reminder that even when we're apart, you're never far
+                from my heart.
+              </p>
+            </div>
+            <audio id="soundtrack-audio" preload="none"></audio>
+            <div class="soundtrack-player" aria-label="Audio player controls">
+              <div class="soundtrack-time-row">
+                <span id="soundtrack-current-time">--:--</span
+                ><span id="soundtrack-duration">--:--</span>
+              </div>
+              <input
+                class="soundtrack-seek"
+                id="soundtrack-seek"
+                type="range"
+                min="0"
+                max="100"
+                value="0"
+                aria-label="Seek within selected song"
+                disabled
+              />
+              <div class="soundtrack-controls">
+                <button
+                  class="soundtrack-skip"
+                  id="soundtrack-previous"
+                  type="button"
+                  aria-label="Select previous song"
+                >
+                  <span aria-hidden="true">&#9198;</span>
+                </button>
+                <button
+                  class="soundtrack-play"
+                  id="soundtrack-play"
+                  type="button"
+                  aria-label="Audio file not added yet"
+                  disabled
+                >
+                  <span class="soundtrack-play__icon" aria-hidden="true"
+                    >&#9654;</span
+                  ><span class="soundtrack-play__label">Audio not added</span>
+                </button>
+                <button
+                  class="soundtrack-skip"
+                  id="soundtrack-next"
+                  type="button"
+                  aria-label="Select next song"
+                >
+                  <span aria-hidden="true">&#9197;</span>
+                </button>
+              </div>
+              <p
+                class="soundtrack-status"
+                id="soundtrack-status"
+                aria-live="polite"
+              >
+                Add an authorized audio file to enable playback.
+              </p>
+              <a
+                class="soundtrack-listen-link"
+                id="soundtrack-listen-link"
+                href="#songs"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+                >Listen to this song <span aria-hidden="true">&#8599;</span></a
+              >
+              <span
+                class="soundtrack-listen-placeholder"
+                id="soundtrack-listen-placeholder"
+                >Listening link not added yet</span
+              >
+            </div>
+          </article>
+          <aside
+            class="soundtrack-playlist scroll-reveal"
+            aria-labelledby="playlist-title"
+          >
+            <div class="soundtrack-playlist__heading">
+              <div>
+                <p class="section-kicker">Six little reminders</p>
+                <h3 id="playlist-title">Songs for <em>you</em></h3>
+              </div>
+              <span class="soundtrack-playlist__heart" aria-hidden="true"
+                >&#9829;</span
+              >
+            </div>
+            <div
+              class="soundtrack-track-list"
+              id="soundtrack-track-list"
+              role="list"
+              aria-label="Our soundtrack songs"
+            ></div>
+            <p class="soundtrack-playlist__note">
+              A few notes that always lead my thoughts back to you.
+              <span aria-hidden="true">&#10022;</span>
+            </p>
+          </aside>
+        </div>
+
+        <aside class="experience-invitation scroll-reveal">
+          <p class="experience-invitation__message">
+            You've heard our songs, but there's one voice I hope you'll never
+            get tired of hearing...
+          </p>
+          <a
+            class="experience-invitation__link"
+            href="pages/voice-message.html"
+            data-store-return-position
+            >Listen to Something Special &#10084;&#65039;
+            <span aria-hidden="true">&#8599;</span></a
+          >
+        </aside>
+      </section>
+      <section
+        class="letters-section letter-section content-section"
+        id="letters"
+        aria-labelledby="letters-title"
+      >
+        <div class="letter-intro scroll-reveal">
+          <p class="section-kicker">A little piece of my heart</p>
+          <h2 id="letters-title">My Love <em>Letter</em></h2>
+          <p>
+            Sometimes words are the closest thing to holding someone close. This
+            one is for you, Becky.
+          </p>
+        </div>
+        <div class="letter-experience" id="letter-experience">
+          <div class="envelope-scene" id="envelope-scene">
+            <div class="interactive-envelope" aria-hidden="true">
+              <div class="interactive-envelope__back"></div>
+              <div class="interactive-envelope__note">
+                <span>Dear Becky,</span><i>with all my love</i>
+              </div>
+              <div class="interactive-envelope__pocket"></div>
+              <div class="interactive-envelope__flap"></div>
+              <span class="interactive-envelope__seal">&#9829;</span>
+            </div>
+            <button
+              class="open-letter-button"
+              id="open-letter"
+              type="button"
+              aria-controls="love-letter"
+              aria-expanded="false"
+            >
+              Open My Letter, Babe <span aria-hidden="true">&#9829;</span>
+            </button>
+          </div>
+          <article
+            class="love-letter"
+            id="love-letter"
+            aria-labelledby="love-letter-title"
+            tabindex="-1"
+            hidden
+          >
+            <div class="love-letter__topline" aria-hidden="true">
+              <span></span><i>&#10022;</i><span></span>
+            </div>
+            <h3 id="love-letter-title">Dear Becky,</h3>
+            <div class="love-letter__body">
+              <p>
+                Sometimes I sit and think about how beautiful it is that out of
+                all the people in this world, somehow our paths crossed. And
+                honestly, I don't think I will ever fully find the right words
+                to explain how much you mean to me.
+              </p>
+              <p>
+                Since January 2026, you have become such a special part of my
+                life. It's not just about the beautiful moments or the times we
+                laugh together. It's also about knowing that I have someone I
+                genuinely want to grow with, someone I want to understand better
+                every day, and someone I want beside me through everything life
+                brings.
+              </p>
+              <p>
+                I know we won't always agree. Tutakosana sometimes, we might
+                misunderstand each other, and there will be days when things are
+                not as easy as we wish. But I want you to know that even on
+                those days, my love for you doesn't disappear. I don't want us
+                to give up on each other just because things get difficult. I
+                want us to keep choosing each other, keep communicating, keep
+                learning, and keep growing together.
+              </p>
+              <p>
+                I pray that God guides us, protects what we are building, and
+                gives us the wisdom and patience to love each other properly. I
+                pray for your dreams, your happiness, your success, and
+                everything your heart wishes for. I want to celebrate your
+                victories, support you through difficult days, and remind you
+                that you never have to face everything alone.
+              </p>
+              <p>
+                Babe, I may not have everything figured out, but one thing I
+                know is that I want to keep writing this story with you. I want
+                more memories, more laughter, more adventures, more random
+                conversations, and more ordinary days that become special simply
+                because they are spent with you.
+              </p>
+              <p>
+                Thank you for being you. Thank you for being part of my life.
+              </p>
+              <p>
+                I love you, Becky.
+                <span class="letter-inline-heart" aria-label="love"
+                  >&#10084;&#65039;</span
+                >
+              </p>
+            </div>
+            <div class="love-letter__signoff">
+              <span>Forever yours,</span
+              ><strong>Edgar <i aria-label="love">&#10084;&#65039;</i></strong>
+            </div>
+            <button class="close-letter-button" id="close-letter" type="button">
+              Close Letter <span aria-hidden="true">&#8593;</span>
+            </button>
+          </article>
+        </div>
+
+        <aside class="experience-invitation scroll-reveal">
+          <p class="experience-invitation__message">
+            And because I can't always be beside you whenever you need me, I
+            left you a few little letters...
+          </p>
+          <a
+            class="experience-invitation__link"
+            href="pages/open-when.html"
+            data-store-return-position
+            >Open These When You Need Me &#128140;
+            <span aria-hidden="true">&#8599;</span></a
+          >
+        </aside>
+      </section>
+
+      <footer class="site-footer">
+        <span class="footer-heart" aria-hidden="true">&#9829;</span>
+        <p>Made with love, for my beautiful Becky.</p>
+        <p class="footer-signoff">
+          Edgar <span aria-label="loves">&#9829;</span> Rebecca
+        </p>
+        <button
+          class="secret-trigger"
+          id="secret-trigger"
+          type="button"
+          aria-label="A little secret"
+          aria-controls="secret-overlay"
+          aria-haspopup="dialog"
+        >
+          <span aria-hidden="true">&#9829;</span></button
+        ><a class="back-top" href="#home-top"
+          >Back to the beginning <span aria-hidden="true">&#8593;</span></a
+        >
+      </footer>
+      <div class="secret-overlay" id="secret-overlay" hidden>
+        <span class="secret-orbit secret-orbit--one" aria-hidden="true"
+          >&#10022;</span
+        >
+        <span class="secret-orbit secret-orbit--two" aria-hidden="true"
+          >&#9825;</span
+        >
+        <span class="secret-orbit secret-orbit--three" aria-hidden="true"
+          >&#10023;</span
+        >
+        <section
+          class="secret-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="secret-title"
+          tabindex="-1"
+        >
+          <div class="secret-dialog__close-row">
+            <button
+              class="secret-close"
+              id="secret-close"
+              type="button"
+              aria-label="Close the secret message"
+            >
+              <span aria-hidden="true">&#10005;</span>
+            </button>
+          </div>
+          <div class="secret-dialog__intro">
+            <span class="secret-dialog__ornament" aria-hidden="true"
+              >&#9829;</span
+            >
+            <p class="section-kicker">Hidden, but always meant for you</p>
+            <h2 id="secret-title">
+              You found my little secret, babe.
+              <span aria-hidden="true">&#10084;&#65039;</span>
+            </h2>
+            <span class="secret-dialog__rule" aria-hidden="true"></span>
+          </div>
+          <article
+            class="secret-letter"
+            id="secret-letter"
+            aria-label="A private message from Edgar"
+            hidden
+          >
+            <p>My beautiful Becky,</p>
+            <p>
+              If you're reading this, then you've found one more little piece of
+              my heart hidden inside this website.
+            </p>
+            <p>
+              I know I've already written you letters, collected our memories,
+              listed some of the reasons I love you, and even left you a voice
+              message. But somehow, I still feel like there is so much more I
+              want you to know.
+            </p>
+            <p>
+              I don't want this to be just a beautiful website that you open
+              once and forget. I want it to remind you that someone genuinely
+              wants to build something meaningful with you.
+            </p>
+            <p>
+              I know life won't always be perfect. There will be unexpected
+              days, difficult conversations, moments when we don't understand
+              each other, and times when things don't go exactly as planned.
+            </p>
+            <p>But I hope we never forget why we started.</p>
+            <p>
+              I want us to keep laughing at our silly jokes, sharing random
+              thoughts, celebrating each other's wins, praying for each other's
+              dreams, and finding happiness even in the simplest moments.
+            </p>
+            <p>
+              And Becky, if there's one thing I want you to remember, it's this:
+            </p>
+            <p class="secret-letter__emphasis">
+              You are not just someone I want to make memories with. You are
+              someone I want to keep growing with.
+            </p>
+            <p>
+              I don't know what every chapter of our story will look like, but I
+              hope we keep writing it together.
+            </p>
+            <p>
+              I love you, mama. More than this little website could ever
+              explain.
+            </p>
+            <p class="secret-letter__signoff">
+              Forever yours,<br /><span
+                >Edgar <i aria-hidden="true">&#10084;&#65039;</i></span
+              >
+            </p>
+            <div class="secret-letter__ending">
+              <span aria-hidden="true">&#10022;</span>
+              <h3>This isn't the end of our story...</h3>
+              <p>
+                There's still so much life to live, so many memories to make,
+                and so many reasons to keep choosing each other.
+              </p>
+              <strong
+                >I love you, Becky.
+                <span aria-hidden="true">&#10084;&#65039;</span></strong
+              >
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </body>
 </html>
-
-

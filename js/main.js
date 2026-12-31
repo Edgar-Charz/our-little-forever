@@ -86,11 +86,29 @@
   const secretLetter = document.querySelector('#secret-letter');
 
   const soundtrackSongs = [
-    { title: 'Dance Alone', artist: 'Preston Pablo', audioPath: '', listeningUrl: '', message: "A little reminder that even when we're apart, you're never far from my heart.", artworkPath: '' },
-    { title: 'Those Eyes', artist: 'New West', audioPath: '', listeningUrl: '', message: "Some things about you stay with me, even when you're not around.", artworkPath: '' },
-    { title: 'Heaven Baby', artist: 'Ayra Starr', audioPath: '', listeningUrl: '', message: 'Because sometimes you make life feel a little more beautiful.', artworkPath: '' },
-    { title: 'Wema', artist: 'NK Njoroge', audioPath: '', listeningUrl: '', message: 'A little love, a little gratitude, and a reminder of how special you are to me.', artworkPath: '' }
+    { title: 'Dance Alone', artist: 'Preston Pablo', audioPath: 'assets/audio/dance-alone.mp3', listeningUrl: '', message: "A little reminder that even when we're apart, you're never far from my heart.", artworkPath: '' },
+    { title: 'Those Eyes', artist: 'New West', audioPath: 'assets/audio/those-eyes.mp3', listeningUrl: '', message: "Some things about you stay with me, even when you're not around.", artworkPath: '' },
+    { title: 'Heaven Baby', artist: 'Ayra Starr', audioPath: 'assets/audio/heaven-baby.mp3', listeningUrl: '', message: 'Because sometimes you make life feel a little more beautiful.', artworkPath: '' },
+    { title: 'Wema', artist: 'NK Njoroge', audioPath: 'assets/audio/wema.m4a', listeningUrl: '', message: 'A little love, a little gratitude, and a reminder of how special you are to me.', artworkPath: '' },
+    { title: 'Photograph', artist: 'Ed Sheeran', audioPath: 'assets/audio/photograph.mp3', listeningUrl: '', message: 'A reminder to hold the moments we share close, and to carry a little piece of you with me wherever I go.', artworkPath: '' },
+    { title: 'You Stole the Show', artist: 'Sienna Spiro', audioPath: 'assets/audio/you-stole-the-show.mp3', listeningUrl: '', message: 'Somehow, you always become the part of the story my heart wants to remember most.', artworkPath: '' }
   ];
+  const soundtrackStateKey = 'our-little-forever:soundtrack-state:v1';
+  const soundtrackPositionKey = 'our-little-forever:soundtrack-position:v1';
+  let savedSoundtrackState = {};
+  try {
+    savedSoundtrackState = JSON.parse(sessionStorage.getItem(soundtrackStateKey) || '{}') || {};
+  } catch {
+    savedSoundtrackState = {};
+  }
+
+  const saveSoundtrackState = (index, currentTime = 0, playing = false) => {
+    const state = { index, currentTime: Number.isFinite(currentTime) ? currentTime : 0, playing: Boolean(playing) };
+    savedSoundtrackState = state;
+    try { sessionStorage.setItem(soundtrackStateKey, JSON.stringify(state)); } catch { /* Storage may be unavailable. */ }
+  };
+
+  let selectSoundtrackTrack = null;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (opening && starField && openButton && arrival && homepage && !returnFromFeaturePage) {
@@ -204,10 +222,11 @@
   }
 
   if (soundtrackList && soundtrackAudio && soundtrackPlayButton && soundtrackSeek) {
-    let selectedSongIndex = 0;
+    let selectedSongIndex = Number.isInteger(savedSoundtrackState.index) && savedSoundtrackState.index >= 0 && savedSoundtrackState.index < soundtrackSongs.length ? savedSoundtrackState.index : 0;
     let soundtrackPlaying = false;
+    let soundtrackPlaybackIntent = savedSoundtrackState.playing === true;
     const soundtrackFeature = soundtrackPlayButton.closest('.soundtrack-feature');
-    const soundtrackArtworkNames = ['DANCE\nALONE', 'those\neyes', 'HEAVEN\nBABY', 'WEMA'];
+    const soundtrackArtworkNames = ['DANCE\nALONE', 'those\neyes', 'HEAVEN\nBABY', 'WEMA', 'PHOTOGRAPH', 'YOU STOLE\nTHE SHOW'];
 
     const formatTime = (time) => {
       if (!Number.isFinite(time)) return '--:--';
@@ -274,7 +293,7 @@
       }
     };
 
-    const updateSelectedTrack = () => {
+    const updateSelectedTrack = (resetPosition = false) => {
       const song = soundtrackSongs[selectedSongIndex];
       soundtrackTitle.textContent = song.title;
       soundtrackArtist.textContent = song.artist;
@@ -300,27 +319,44 @@
       soundtrackPlayButton.setAttribute('aria-label', song.audioPath ? `Play ${song.title}` : `Audio file for ${song.title} not added yet`);
 
       if (song.audioPath) {
+        if (resetPosition) soundtrackAudio.addEventListener('loadedmetadata', () => { soundtrackAudio.currentTime = 0; }, { once: true });
         soundtrackAudio.src = song.audioPath;
         soundtrackAudio.load();
       }
     };
 
-    function selectSong(index) {
+    function selectSong(index, autoplay = !soundtrackAudio.paused && !soundtrackAudio.ended) {
       if (index < 0 || index >= soundtrackSongs.length) return;
+      if (index === selectedSongIndex) return;
+      soundtrackPlaybackIntent = autoplay;
       selectedSongIndex = index;
-      updateSelectedTrack();
+      updateSelectedTrack(true);
+      saveSoundtrackState(selectedSongIndex, 0, false);
+      window.dispatchEvent(new CustomEvent('olf:soundtrack-track', { detail: { index: selectedSongIndex } }));
+      if (autoplay && soundtrackSongs[index].audioPath) {
+        soundtrackAudio.play().catch(() => {
+          soundtrackPlaying = false;
+          soundtrackPlaybackIntent = false;
+          soundtrackStatus.textContent = 'This audio file could not be played. Check the configured file path.';
+          updatePlaybackButton();
+        });
+      }
     }
+    selectSoundtrackTrack = selectSong;
 
     soundtrackPlayButton.addEventListener('click', async () => {
       if (soundtrackPlayButton.disabled) return;
       if (soundtrackPlaying) {
+        soundtrackPlaybackIntent = false;
         soundtrackAudio.pause();
         return;
       }
+      soundtrackPlaybackIntent = true;
       try {
         await soundtrackAudio.play();
       } catch {
         soundtrackPlaying = false;
+        soundtrackPlaybackIntent = false;
         soundtrackPlayButton.disabled = true;
         soundtrackStatus.textContent = 'This audio file could not be played. Check the configured file path.';
         updatePlaybackButton();
@@ -330,11 +366,14 @@
     soundtrackNext.addEventListener('click', () => selectSong((selectedSongIndex + 1) % soundtrackSongs.length));
     soundtrackAudio.addEventListener('play', () => {
       soundtrackPlaying = true;
+      soundtrackPlaybackIntent = true;
+      saveSoundtrackState(selectedSongIndex, soundtrackAudio.currentTime, true);
       updatePlaybackButton();
       soundtrackStatus.textContent = 'Now playing locally.';
     });
     soundtrackAudio.addEventListener('pause', () => {
       soundtrackPlaying = false;
+      saveSoundtrackState(selectedSongIndex, soundtrackAudio.currentTime, soundtrackPlaybackIntent && !soundtrackAudio.ended);
       updatePlaybackButton();
     });
     soundtrackAudio.addEventListener('loadedmetadata', () => {
@@ -348,13 +387,14 @@
     });
     soundtrackAudio.addEventListener('timeupdate', () => {
       soundtrackCurrentTime.textContent = formatTime(soundtrackAudio.currentTime);
+      saveSoundtrackState(selectedSongIndex, soundtrackAudio.currentTime, !soundtrackAudio.paused && !soundtrackAudio.ended);
       if (Number.isFinite(soundtrackAudio.duration) && soundtrackAudio.duration > 0) {
         soundtrackSeek.value = String((soundtrackAudio.currentTime / soundtrackAudio.duration) * 100);
       }
     });
     soundtrackAudio.addEventListener('ended', () => {
       soundtrackPlaying = false;
-      updatePlaybackButton();
+      selectSong((selectedSongIndex + 1) % soundtrackSongs.length, true);
     });
     soundtrackAudio.addEventListener('error', () => {
       if (!soundtrackSongs[selectedSongIndex].audioPath) return;
@@ -375,7 +415,198 @@
 
     renderPlaylist();
     updateSelectedTrack();
+    window.dispatchEvent(new CustomEvent('olf:soundtrack-track', { detail: { index: selectedSongIndex } }));
   }
+
+  const musicController = document.createElement('aside');
+  musicController.className = 'music-controller';
+  musicController.setAttribute('aria-label', 'Floating soundtrack controller');
+  musicController.innerHTML = `
+    <button class="music-controller__drag" type="button" aria-label="Move music controller. Use arrow keys to reposition." title="Drag to move; use arrow keys when focused"><span aria-hidden="true">&#8942;&#8942;</span><span class="music-controller__eyebrow">Our little soundtrack</span></button>
+    <div class="music-controller__content">
+      <div class="music-controller__track"><strong class="music-controller__title"></strong><span class="music-controller__artist"></span></div>
+      <div class="music-controller__controls" aria-label="Music controls">
+        <button class="music-controller__button" type="button" data-music-action="previous" aria-label="Play previous song" title="Previous song"><span aria-hidden="true">&#124;&#9664;</span></button>
+        <button class="music-controller__button music-controller__button--play" type="button" data-music-action="toggle" aria-label="Play selected song" title="Play or pause"><span aria-hidden="true">&#9654;</span></button>
+        <button class="music-controller__button" type="button" data-music-action="next" aria-label="Play next song" title="Next song"><span aria-hidden="true">&#9654;&#124;</span></button>
+      </div>
+    </div>
+    <p class="music-controller__status" role="status" aria-live="polite">Choose a song whenever you like.</p>
+  `;
+  document.body.append(musicController);
+
+  const controllerTitle = musicController.querySelector('.music-controller__title');
+  const controllerArtist = musicController.querySelector('.music-controller__artist');
+  const controllerStatus = musicController.querySelector('.music-controller__status');
+  const controllerPlay = musicController.querySelector('[data-music-action="toggle"]');
+  const controllerPlayIcon = controllerPlay.querySelector('span');
+  const controllerAudio = soundtrackAudio || document.createElement('audio');
+  const controllerIsHomepage = Boolean(soundtrackList && soundtrackAudio && soundtrackPlayButton);
+  const initialTrackIndex = Number.isInteger(savedSoundtrackState.index) && savedSoundtrackState.index >= 0 && savedSoundtrackState.index < soundtrackSongs.length ? savedSoundtrackState.index : 0;
+  let controllerTrackIndex = initialTrackIndex;
+  let controllerPlaybackIntent = savedSoundtrackState.playing === true;
+  const shouldResumeControllerTrack = savedSoundtrackState.playing === true;
+  const controllerResumeTime = Number.isFinite(savedSoundtrackState.currentTime) ? savedSoundtrackState.currentTime : 0;
+  const controllerRestoreTrackIndex = initialTrackIndex;
+  let controllerResumeAttempted = false;
+  let controllerResetOnLoad = false;
+
+  const updateControllerTrack = (index) => {
+    if (index < 0 || index >= soundtrackSongs.length) return;
+    controllerTrackIndex = index;
+    controllerTitle.textContent = soundtrackSongs[index].title;
+    controllerArtist.textContent = soundtrackSongs[index].artist;
+    controllerPlay.disabled = !soundtrackSongs[index].audioPath;
+    controllerPlay.setAttribute('aria-label', `${controllerAudio.paused ? 'Play' : 'Pause'} ${soundtrackSongs[index].title}`);
+    controllerPlayIcon.textContent = controllerAudio.paused ? String.fromCharCode(0x25B6) : String.fromCharCode(0x275A, 0x275A);
+    controllerStatus.textContent = soundtrackSongs[index].audioPath ? (controllerAudio.paused ? 'Ready when you are.' : 'Playing for you.') : 'Add an authorized audio file to play this song.';
+  };
+
+  const playControllerAudio = () => {
+    if (!soundtrackSongs[controllerTrackIndex]?.audioPath) return;
+    controllerAudio.play().catch(() => {
+      controllerPlaybackIntent = false;
+      controllerStatus.textContent = 'Tap play to continue your song.';
+      controllerPlay.setAttribute('aria-label', `Play ${soundtrackSongs[controllerTrackIndex].title}`);
+      controllerPlayIcon.textContent = String.fromCharCode(0x25B6);
+      saveSoundtrackState(controllerTrackIndex, controllerAudio.currentTime, false);
+    });
+  };
+
+  const controllerSelectTrack = (index, autoplay = !controllerAudio.paused && !controllerAudio.ended) => {
+    if (index < 0 || index >= soundtrackSongs.length || index === controllerTrackIndex) return;
+    if (controllerIsHomepage) {
+      selectSoundtrackTrack?.(index, autoplay);
+      return;
+    }
+    controllerPlaybackIntent = autoplay;
+    controllerTrackIndex = index;
+    controllerAudio.pause();
+    controllerResetOnLoad = true;
+    controllerAudio.src = new URL(`../${soundtrackSongs[index].audioPath}`, document.querySelector('script[src$="main.js"]')?.src || window.location.href).href;
+    controllerAudio.load();
+    updateControllerTrack(index);
+    saveSoundtrackState(index, 0, false);
+    if (autoplay) playControllerAudio();
+  };
+
+  if (!controllerIsHomepage) {
+    controllerAudio.preload = 'metadata';
+    controllerAudio.setAttribute('aria-hidden', 'true');
+    controllerAudio.src = new URL(`../${soundtrackSongs[controllerTrackIndex].audioPath}`, document.querySelector('script[src$="main.js"]')?.src || window.location.href).href;
+    controllerAudio.load();
+    musicController.append(controllerAudio);
+  }
+
+  musicController.querySelector('[data-music-action="previous"]').addEventListener('click', () => {
+    controllerSelectTrack((controllerTrackIndex - 1 + soundtrackSongs.length) % soundtrackSongs.length);
+  });
+  controllerPlay.addEventListener('click', () => {
+    if (controllerIsHomepage) {
+      soundtrackPlayButton.click();
+    } else if (controllerAudio.paused) {
+      playControllerAudio();
+    } else {
+      controllerPlaybackIntent = false;
+      controllerAudio.pause();
+    }
+  });
+  musicController.querySelector('[data-music-action="next"]').addEventListener('click', () => {
+    controllerSelectTrack((controllerTrackIndex + 1) % soundtrackSongs.length);
+  });
+
+  controllerAudio.addEventListener('play', () => {
+    controllerPlaybackIntent = true;
+    controllerPlay.setAttribute('aria-label', `Pause ${soundtrackSongs[controllerTrackIndex].title}`);
+    controllerPlayIcon.textContent = String.fromCharCode(0x275A, 0x275A);
+    controllerStatus.textContent = 'Playing for you.';
+    saveSoundtrackState(controllerTrackIndex, controllerAudio.currentTime, true);
+  });
+  controllerAudio.addEventListener('pause', () => {
+    controllerPlay.setAttribute('aria-label', `Play ${soundtrackSongs[controllerTrackIndex].title}`);
+    controllerPlayIcon.textContent = String.fromCharCode(0x25B6);
+    if (!controllerStatus.textContent.includes('Tap play')) controllerStatus.textContent = 'Paused for now.';
+    if (!controllerIsHomepage) saveSoundtrackState(controllerTrackIndex, controllerAudio.currentTime, controllerPlaybackIntent && !controllerAudio.ended);
+  });
+  controllerAudio.addEventListener('timeupdate', () => saveSoundtrackState(controllerTrackIndex, controllerAudio.currentTime, controllerPlaybackIntent && !controllerAudio.ended));
+  const restoreControllerAudio = () => {
+    if (controllerResetOnLoad) {
+      controllerAudio.currentTime = 0;
+      controllerResetOnLoad = false;
+    } else if (controllerTrackIndex === controllerRestoreTrackIndex && savedSoundtrackState.index === controllerTrackIndex && controllerResumeTime > 0 && controllerAudio.currentTime === 0) {
+      controllerAudio.currentTime = Math.min(controllerResumeTime, Math.max(0, controllerAudio.duration - 0.25));
+    }
+    if (shouldResumeControllerTrack && controllerPlaybackIntent && controllerTrackIndex === controllerRestoreTrackIndex && !controllerResumeAttempted) {
+      controllerResumeAttempted = true;
+      playControllerAudio();
+    }
+  };
+  controllerAudio.addEventListener('loadedmetadata', restoreControllerAudio);
+  if (controllerAudio.readyState >= 1) restoreControllerAudio();
+  if (!controllerIsHomepage) {
+    controllerAudio.addEventListener('ended', () => controllerSelectTrack((controllerTrackIndex + 1) % soundtrackSongs.length, true));
+  }
+  controllerAudio.addEventListener('error', () => {
+    controllerPlay.disabled = true;
+    controllerStatus.textContent = 'This song could not be loaded. Check its audio file.';
+  });
+  window.addEventListener('olf:soundtrack-track', (event) => updateControllerTrack(event.detail.index));
+  window.addEventListener('pagehide', () => saveSoundtrackState(controllerTrackIndex, controllerAudio.currentTime, controllerIsHomepage ? savedSoundtrackState.playing === true : controllerPlaybackIntent && !controllerAudio.ended));
+  updateControllerTrack(controllerTrackIndex);
+
+  const moveHandle = musicController.querySelector('.music-controller__drag');
+  const positionController = (left, top) => {
+    const maxLeft = Math.max(8, window.innerWidth - musicController.offsetWidth - 8);
+    const maxTop = Math.max(8, window.innerHeight - musicController.offsetHeight - 8);
+    const nextLeft = Math.min(maxLeft, Math.max(8, left));
+    const nextTop = Math.min(maxTop, Math.max(8, top));
+    musicController.style.left = `${nextLeft}px`;
+    musicController.style.top = `${nextTop}px`;
+    musicController.style.right = 'auto';
+    musicController.style.bottom = 'auto';
+    return { left: nextLeft, top: nextTop };
+  };
+  try {
+    const savedPosition = JSON.parse(localStorage.getItem(soundtrackPositionKey) || 'null');
+    if (savedPosition && Number.isFinite(savedPosition.left) && Number.isFinite(savedPosition.top)) positionController(savedPosition.left, savedPosition.top);
+  } catch { /* Default bottom-right placement is available without storage. */ }
+  let dragPointer = null;
+  moveHandle.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    const rect = musicController.getBoundingClientRect();
+    dragPointer = { id: event.pointerId, x: event.clientX, y: event.clientY, left: rect.left, top: rect.top, moved: false };
+    moveHandle.setPointerCapture(event.pointerId);
+  });
+  moveHandle.addEventListener('pointermove', (event) => {
+    if (!dragPointer || dragPointer.id !== event.pointerId) return;
+    if (Math.abs(event.clientX - dragPointer.x) + Math.abs(event.clientY - dragPointer.y) > 3) dragPointer.moved = true;
+    if (dragPointer.moved) positionController(dragPointer.left + event.clientX - dragPointer.x, dragPointer.top + event.clientY - dragPointer.y);
+  });
+  const finishControllerDrag = (event) => {
+    if (!dragPointer || dragPointer.id !== event.pointerId) return;
+    if (dragPointer.moved) {
+      const rect = musicController.getBoundingClientRect();
+      try { localStorage.setItem(soundtrackPositionKey, JSON.stringify({ left: rect.left, top: rect.top })); } catch { /* Position is still retained until navigation. */ }
+    }
+    dragPointer = null;
+  };
+  moveHandle.addEventListener('pointerup', finishControllerDrag);
+  moveHandle.addEventListener('pointercancel', finishControllerDrag);
+  moveHandle.addEventListener('keydown', (event) => {
+    const offsets = { ArrowLeft: [-14, 0], ArrowRight: [14, 0], ArrowUp: [0, -14], ArrowDown: [0, 14] };
+    const offset = offsets[event.key];
+    if (!offset) return;
+    event.preventDefault();
+    const rect = musicController.getBoundingClientRect();
+    const position = positionController(rect.left + offset[0], rect.top + offset[1]);
+    try { localStorage.setItem(soundtrackPositionKey, JSON.stringify(position)); } catch { /* Position remains until navigation. */ }
+  });
+  window.addEventListener('resize', () => {
+    if (musicController.style.left && musicController.style.top) {
+      const rect = musicController.getBoundingClientRect();
+      positionController(rect.left, rect.top);
+    }
+  });
 
   if (voiceAudio && voicePlayButton && voiceSeek && voiceCurrentTime && voiceDuration && voiceStatus && voiceWave && !document.body.classList.contains('experience-page--voice-message')) {
     const voiceMessagePath = voiceAudio.dataset.source || 'assets/audio/voice-message.mp3';
@@ -629,6 +860,141 @@
     image.addEventListener('error', updatePhotoState, { once: true });
     if (image.complete) updatePhotoState();
   });
+
+  window.animatePhotoTransition = (fromImage, toImage, layer, objectFit = 'cover') => {
+    const fromRect = fromImage.getBoundingClientRect();
+    const toRect = toImage.getBoundingClientRect();
+    if (!fromRect.width || !fromRect.height || !toRect.width || !toRect.height) return Promise.resolve(false);
+
+    const clone = document.createElement('img');
+    clone.className = 'photo-transition-clone';
+    clone.alt = '';
+    clone.setAttribute('aria-hidden', 'true');
+    clone.src = fromImage.currentSrc || fromImage.src;
+    clone.style.objectFit = objectFit;
+    clone.style.left = `${fromRect.left}px`;
+    clone.style.top = `${fromRect.top}px`;
+    clone.style.width = `${fromRect.width}px`;
+    clone.style.height = `${fromRect.height}px`;
+    if (typeof clone.animate !== 'function') return Promise.resolve(false);
+    layer.append(clone);
+
+    const animation = clone.animate([
+      { left: `${fromRect.left}px`, top: `${fromRect.top}px`, width: `${fromRect.width}px`, height: `${fromRect.height}px` },
+      { left: `${toRect.left}px`, top: `${toRect.top}px`, width: `${toRect.width}px`, height: `${toRect.height}px` }
+    ], { duration: 440, easing: 'cubic-bezier(.2,.72,.24,1)' });
+
+    return new Promise((resolve) => {
+      const finish = () => {
+        clone.remove();
+        resolve(true);
+      };
+      animation.addEventListener('finish', finish, { once: true });
+      animation.addEventListener('cancel', finish, { once: true });
+    });
+  };
+
+  function initializeImageLightbox() {
+    const images = [...document.querySelectorAll('img[alt]:not([alt=""])')]
+      .filter((image) => !image.closest('a, button, [role="button"], [aria-hidden="true"], [data-no-lightbox]'));
+    if (!images.length) return;
+
+    const dialog = document.createElement('dialog');
+    dialog.className = 'image-lightbox';
+    dialog.setAttribute('aria-label', 'Full-size image preview');
+
+    const closeButton = document.createElement('button');
+    closeButton.className = 'image-lightbox__close';
+    closeButton.type = 'button';
+    closeButton.setAttribute('aria-label', 'Close image preview');
+    closeButton.textContent = '\u00d7';
+
+    const expandedImage = document.createElement('img');
+    expandedImage.className = 'image-lightbox__image';
+
+    dialog.append(closeButton, expandedImage);
+    document.body.append(dialog);
+
+    let activeImage = null;
+    let transitionInProgress = false;
+    const openImage = (image) => {
+      if (dialog.open || transitionInProgress) return;
+      activeImage = image;
+      expandedImage.src = image.currentSrc || image.src;
+      expandedImage.alt = image.alt;
+      if (image.naturalWidth && image.naturalHeight) {
+        expandedImage.width = image.naturalWidth;
+        expandedImage.height = image.naturalHeight;
+      }
+      transitionInProgress = true;
+      dialog.classList.add('is-transitioning');
+      dialog.showModal();
+      document.body.classList.add('image-lightbox-open');
+      window.requestAnimationFrame(async () => {
+        dialog.classList.add('is-open');
+        if (!reducedMotion && image.naturalWidth) {
+          await window.animatePhotoTransition(image, expandedImage, dialog, getComputedStyle(image).objectFit);
+        }
+        dialog.classList.remove('is-transitioning');
+        transitionInProgress = false;
+        closeButton.focus();
+      });
+    };
+    const closeImage = async () => {
+      if (!dialog.open || transitionInProgress) return;
+      transitionInProgress = true;
+      dialog.classList.add('is-transitioning');
+      dialog.classList.remove('is-open');
+
+      const imageTransition = !reducedMotion && activeImage && expandedImage.naturalWidth
+        ? window.animatePhotoTransition(expandedImage, activeImage, dialog, 'cover')
+        : Promise.resolve();
+      const backdropFade = reducedMotion
+        ? Promise.resolve()
+        : new Promise((resolve) => window.setTimeout(resolve, 360));
+      await Promise.all([imageTransition, backdropFade]);
+      dialog.close();
+    };
+
+    images.forEach((image) => {
+      image.classList.add('is-zoomable');
+      image.setAttribute('tabindex', '0');
+      image.setAttribute('role', 'button');
+      image.setAttribute('aria-haspopup', 'dialog');
+      image.setAttribute('aria-label', `Open full-size image: ${image.alt.trim()}`);
+      image.addEventListener('click', () => openImage(image));
+      image.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        openImage(image);
+      });
+    });
+
+    closeButton.addEventListener('click', closeImage);
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      closeImage();
+    });
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeImage();
+    });
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) closeImage();
+    });
+    dialog.addEventListener('close', () => {
+      dialog.classList.remove('is-open', 'is-transitioning');
+      document.body.classList.remove('image-lightbox-open');
+      expandedImage.removeAttribute('src');
+      expandedImage.removeAttribute('width');
+      expandedImage.removeAttribute('height');
+      activeImage?.focus();
+      activeImage = null;
+      transitionInProgress = false;
+    });
+  }
+  initializeImageLightbox();
 
   document.querySelectorAll('[data-return-previous]').forEach((link) => {
     link.addEventListener('click', (event) => {
