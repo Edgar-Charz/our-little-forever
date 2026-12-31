@@ -91,7 +91,11 @@
     { title: 'Heaven Baby', artist: 'Ayra Starr', audioPath: 'assets/audio/heaven-baby.mp3', listeningUrl: '', message: 'Because sometimes you make life feel a little more beautiful.', artworkPath: '' },
     { title: 'Wema', artist: 'NK Njoroge', audioPath: 'assets/audio/wema.m4a', listeningUrl: '', message: 'A little love, a little gratitude, and a reminder of how special you are to me.', artworkPath: '' },
     { title: 'Photograph', artist: 'Ed Sheeran', audioPath: 'assets/audio/photograph.mp3', listeningUrl: '', message: 'A reminder to hold the moments we share close, and to carry a little piece of you with me wherever I go.', artworkPath: '' },
-    { title: 'You Stole the Show', artist: 'Sienna Spiro', audioPath: 'assets/audio/you-stole-the-show.mp3', listeningUrl: '', message: 'Somehow, you always become the part of the story my heart wants to remember most.', artworkPath: '' }
+    { title: 'You Stole the Show', artist: 'Sienna Spiro', audioPath: 'assets/audio/you-stole-the-show.mp3', listeningUrl: '', message: 'Somehow, you always become the part of the story my heart wants to remember most.', artworkPath: '' },
+    { title: 'Moyo Mashine', artist: 'Ben Pol', audioPath: 'assets/audio/moyo-mashine.mp3', listeningUrl: '', message: 'A little melody for the way you make my heart feel.', artworkPath: '' },
+    { title: 'Unethical', artist: 'Faouzia', audioPath: 'assets/audio/UNETHICAL.mp3', listeningUrl: '', message: 'A song that reminds me how powerfully a feeling can stay with you.', artworkPath: '' },
+    { title: 'Unconditionally', artist: 'Katy Perry', audioPath: 'assets/audio/unconditionally.mp3', listeningUrl: '', message: 'A reminder that my love for you is here, wholeheartedly.', artworkPath: '' },
+    { title: 'I Wanna Be Yours', artist: 'Arctic Monkeys', audioPath: 'assets/audio/i-wanna-be-yours.mp3', listeningUrl: '', message: 'Because being close to you is one of my favorite places to be.', artworkPath: '' }
   ];
   const soundtrackStateKey = 'our-little-forever:soundtrack-state:v1';
   const soundtrackPositionKey = 'our-little-forever:soundtrack-position:v1';
@@ -226,7 +230,7 @@
     let soundtrackPlaying = false;
     let soundtrackPlaybackIntent = savedSoundtrackState.playing === true;
     const soundtrackFeature = soundtrackPlayButton.closest('.soundtrack-feature');
-    const soundtrackArtworkNames = ['DANCE\nALONE', 'those\neyes', 'HEAVEN\nBABY', 'WEMA', 'PHOTOGRAPH', 'YOU STOLE\nTHE SHOW'];
+    const soundtrackArtworkNames = ['DANCE\nALONE', 'those\neyes', 'HEAVEN\nBABY', 'WEMA', 'PHOTOGRAPH', 'YOU STOLE\nTHE SHOW', 'MOYO\nMASHINE', 'UNETHICAL', 'UNCONDITIONALLY', 'I WANNA\nBE YOURS'];
 
     const formatTime = (time) => {
       if (!Number.isFinite(time)) return '--:--';
